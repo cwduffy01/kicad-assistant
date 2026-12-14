@@ -35,12 +35,12 @@ Board-specific rules. Agents read this file before advising, reviewing, or selec
 
 ## Part selection order
 
-1. `@design-consultant` locks architecture and IC intent
-2. `@component-select` IC mode: LCSC + `fetch-part` for ICs only → `status: ic-locked`
-3. `@datasheet-research`: `research/<mpn>/` with passive roles and values
+1. `/design-consultant` locks architecture and IC intent
+2. `/component-select` IC mode: LCSC + `fetch-part` for ICs only → `status: ic-locked`
+3. `/datasheet-research`: `research/<mpn>/` with passive roles and values
 4. User draws the schematic with value fields → `status: value-only`
-5. `@schematic-review` signs off
-6. `@component-select` passive mode: LCSC for passives → `status: passive-locked`
+5. `/schematic-review` signs off
+6. `/component-select` passive mode: LCSC for passives → `status: passive-locked`
 
 ## Footprints
 

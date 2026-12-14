@@ -1,6 +1,6 @@
 # kicad-cursor
 
-Chat-driven KiCad design utilities for Cursor agents. This repo provides MCP integration, agent skills, and scripts that operate on **your existing KiCad project** — it does not contain board designs.
+Chat-driven KiCad design utilities for Claude Code. This repo provides MCP integration, agent skills, and scripts that operate on **your existing KiCad project** — it does not contain board designs.
 
 **You draw the schematic.** The agents handle requirements, power architecture, part sourcing, datasheet research, and review with ERC — they never edit your `.kicad_sch`. See [docs/workflow.md](docs/workflow.md).
 
@@ -11,12 +11,12 @@ Runs on Windows, macOS, and Linux.
 - KiCad 10 with IPC API enabled (`Preferences → Plugins → Enable IPC API Server`)
 - Python 3.11+ with [uv](https://github.com/astral-sh/uv)
 - [Konnect](https://github.com/mixelpixx/Konnect) MCP server (see [docs/setup.md](docs/setup.md))
-- Cursor with MCP support
+- Claude Code with MCP support
 - A KiCad project on disk (`.kicad_pro` + schematic/PCB files)
 
 ## Quick start
 
-1. Clone this repo and open it in Cursor.
+1. Clone this repo and open it in Claude Code.
 2. Copy `kicad-cursor.yaml.example` → `kicad-cursor.yaml` and set paths (forward slashes and `~` work everywhere):
 
    ```yaml
@@ -28,20 +28,20 @@ Runs on Windows, macOS, and Linux.
 
 3. Install dependencies: `uv sync`
 4. Install Konnect: `python scripts/install_konnect.py`
-5. Enable the `konnect` MCP server from `.cursor/mcp.json`.
+5. Enable the `konnect` MCP server from `.mcp.json`.
 6. Copy `examples/kicad-project-template/*` into your project folder and open the project in KiCad.
-7. Start a session: `@design-consultant`.
+7. Start a session: `/design-consultant`.
 
 ## Workflow at a glance
 
 | # | Phase | Skill |
 |---|-------|-------|
-| 1 | Requirements, power tree, blocks, IC intent | `@design-consultant` |
-| 2 | IC intake — LCSC + `fetch-part` | `@component-select` (IC mode) |
-| 3 | Per-IC pins and required passives | `@datasheet-research` |
-| 4 | **You draw the schematic in KiCad** | `@schematic-draw` (briefs only) |
-| 5 | Review — context dump + ERC + value audit | `@schematic-review` |
-| 6 | Passive LCSC finalize | `@component-select` (passive mode) |
+| 1 | Requirements, power tree, blocks, IC intent | `/design-consultant` |
+| 2 | IC intake — LCSC + `fetch-part` | `/component-select` (IC mode) |
+| 3 | Per-IC pins and required passives | `/datasheet-research` |
+| 4 | **You draw the schematic in KiCad** | `/schematic-draw` (briefs only) |
+| 5 | Review — context dump + ERC + value audit | `/schematic-review` |
+| 6 | Passive LCSC finalize | `/component-select` (passive mode) |
 
 ICs get part numbers up front; passives carry only a value until review passes. PCB layout is a deferred phase.
 
@@ -51,9 +51,9 @@ See [docs/workflow.md](docs/workflow.md) for the guide, [docs/workflow-plan.md](
 
 ```
 kicad-cursor/
-  .cursor/
-    mcp.json              # Konnect MCP server config
-    rules/                # Agent rules (external project model)
+  CLAUDE.md               # Agent rules (external project model)
+  .mcp.json               # Konnect MCP server config
+  .claude/
     skills/               # Agent skills for design workflows
   docs/
     setup.md              # KiCad, Konnect, library setup

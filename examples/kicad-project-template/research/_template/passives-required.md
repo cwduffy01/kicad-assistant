@@ -1,8 +1,8 @@
 # <MPN> — required passives
 
-Values and nominals only. **LCSC = TBD** until `@component-select` passive mode runs after review.
+Values and nominals only. **LCSC = TBD** until `/component-select` passive mode runs after review.
 
-This file is what `@schematic-review` diffs the as-built schematic against, so mark criticality honestly.
+This file is what `/schematic-review` diffs the as-built schematic against, so mark criticality honestly.
 
 | Role | Pin / node | Value | Tolerance | Rating | Critical? | Source |
 |------|-----------|-------|-----------|--------|-----------|--------|

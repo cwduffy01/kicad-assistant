@@ -91,12 +91,12 @@ Criticality comes from `research/*/passives-required.md` (`critical: yes`). **Mi
 - [ ] Every passive ref has a value field
 - [ ] Critical passives match research/*/passives-required.md
 
-**Verdict:** pass → `@component-select` passive mode | blocked: <list>
+**Verdict:** pass → `/component-select` passive mode | blocked: <list>
 ```
 
 ## Will not
 
-- Edit the schematic — report findings as instructions for the user (`@schematic-draw` can turn them into a drawing brief)
-- Assign passive LCSC numbers → `@component-select` passive mode
-- Replace architecture decisions without flagging the conflict → `@design-consultant`
+- Edit the schematic — report findings as instructions for the user (`/schematic-draw` can turn them into a drawing brief)
+- Assign passive LCSC numbers → `/component-select` passive mode
+- Replace architecture decisions without flagging the conflict → `/design-consultant`
 - Run DRC unless the user asks — optional in the schematic phase

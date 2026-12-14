@@ -12,12 +12,12 @@ The short guide. **You draw the schematic; the agent does everything around it.*
 
 | # | Phase | Skill | You get |
 |---|-------|-------|---------|
-| 1 | Design consultation | `@design-consultant` | `design.yaml`, `constraints.md`, `design-log/architecture.md`, IC intent per block |
-| 2 | IC intake | `@component-select` (mode A) | LCSC + `fetch-part` for ICs, `bom-targets.yaml` `ic-locked`, `design-log/ic-selection.md` |
-| 3 | Datasheet research | `@datasheet-research` | `research/<MPN>/` — overview, pins, required passives with values |
-| 4 | **You draw the schematic** | `@schematic-draw` | Per-block drawing briefs: symbols, nets, values, gotchas |
-| 5 | Schematic review | `@schematic-review` | Context dump + ERC + value audit + intent diff → `design-log/reviews/<date>.md` |
-| 6 | Passive finalize | `@component-select` (mode B) | LCSC per passive value, `passive-locked`, `design-log/passive-bom.md` |
+| 1 | Design consultation | `/design-consultant` | `design.yaml`, `constraints.md`, `design-log/architecture.md`, IC intent per block |
+| 2 | IC intake | `/component-select` (mode A) | LCSC + `fetch-part` for ICs, `bom-targets.yaml` `ic-locked`, `design-log/ic-selection.md` |
+| 3 | Datasheet research | `/datasheet-research` | `research/<MPN>/` — overview, pins, required passives with values |
+| 4 | **You draw the schematic** | `/schematic-draw` | Per-block drawing briefs: symbols, nets, values, gotchas |
+| 5 | Schematic review | `/schematic-review` | Context dump + ERC + value audit + intent diff → `design-log/reviews/<date>.md` |
+| 6 | Passive finalize | `/component-select` (mode B) | LCSC per passive value, `passive-locked`, `design-log/passive-bom.md` |
 
 `design-log/` gets appended at every phase. Run **one skill per session** — mixing roles is how the agent starts picking parts during a review.
 
@@ -26,7 +26,7 @@ The short guide. **You draw the schematic; the agent does everything around it.*
 ### 1. Consultation
 
 ```text
-@design-consultant — 1S Li-ion, USB-C in, 3.3V rail for an ESP32-S3, 60x40mm
+/design-consultant — 1S Li-ion, USB-C in, 3.3V rail for an ESP32-S3, 60x40mm
 ```
 
 The agent asks for load currents, battery details, and interfaces, then writes the power tree and block list. Anything it had to assume becomes an open question with your name on it.
@@ -34,7 +34,7 @@ The agent asks for load currents, battery details, and interfaces, then writes t
 ### 2. IC intake
 
 ```text
-@component-select IC mode for the charger and regulator
+/component-select IC mode for the charger and regulator
 ```
 
 LCSC numbers, stock check, `fetch-part` into your symbol library, `bom-targets.yaml` at `status: ic-locked`. Passives are not touched here.
@@ -48,7 +48,7 @@ uv run python scripts/run_step.py extract-datasheet --pdf datasheets/bq25619.pdf
 ```
 
 ```text
-@datasheet-research BQ25619
+/datasheet-research BQ25619
 ```
 
 You get `research/BQ25619/pins.md` and `passives-required.md` — pin functions, what must not float, and every required passive with a value and a critical flag. The agent reads `datasheets/extracted/<stem>/tables/*.yaml`, not the raw PDF.
@@ -56,7 +56,7 @@ You get `research/BQ25619/pins.md` and `passives-required.md` — pin functions,
 ### 4. Draw
 
 ```text
-@schematic-draw — drawing brief for the regulation block
+/schematic-draw — drawing brief for the regulation block
 ```
 
 Then draw it in KiCad. While drawing:
@@ -71,7 +71,7 @@ Then draw it in KiCad. While drawing:
 ### 5. Review
 
 ```text
-@schematic-review — full design
+/schematic-review — full design
 ```
 
 The agent dumps fresh context, runs ERC, audits every passive value, diffs the sheet against your architecture and research, and writes a report with a gate verdict.
@@ -86,7 +86,7 @@ Blockers come back as instructions for you; the agent does not fix the sheet.
 ### 6. Passive finalize
 
 ```text
-@component-select passive mode
+/component-select passive mode
 ```
 
 Only after review passes. One LCSC per value/package group, ratings per `constraints.md`, `bom-targets.yaml` moves to `passive-locked`.
@@ -115,12 +115,12 @@ Start from [examples/kicad-project-template](../examples/kicad-project-template/
 
 | Skill | Use |
 |-------|-----|
-| `@kicad-project` | Config, library paths, project conventions |
-| `@kicad-step` | Run one cataloged script ([steps.md](steps.md)) |
-| `@konnect` | JLC lookup and read-only context via MCP |
-| `@design-verify` | Ad-hoc ERC/DRC outside a formal review |
-| `@design-log` | Append decisions, or catch up on an unfamiliar board |
+| `/kicad-project` | Config, library paths, project conventions |
+| `/kicad-step` | Run one cataloged script ([steps.md](steps.md)) |
+| `/konnect` | JLC lookup and read-only context via MCP |
+| `/design-verify` | Ad-hoc ERC/DRC outside a formal review |
+| `/design-log` | Append decisions, or catch up on an unfamiliar board |
 
 ## PCB layout — deferred
 
-The layout phase is not defined yet. Placement and routing roles, Konnect PCB toolsets, and a DRC gate come after the schematic workflow is stable ([workflow-plan.md](workflow-plan.md) §7 Deferred). Until then `@pcb-layout` holds starting-point guidance only, and layout should not begin until a schematic has passed review with passives locked.
+The layout phase is not defined yet. Placement and routing roles, Konnect PCB toolsets, and a DRC gate come after the schematic workflow is stable ([workflow-plan.md](workflow-plan.md) §7 Deferred). Until then `/pcb-layout` holds starting-point guidance only, and layout should not begin until a schematic has passed review with passives locked.

@@ -2,7 +2,7 @@
 
 One file per formal schematic review: `<YYYY-MM-DD>.md` (add `-2` for a second pass the same day).
 
-Written by `@schematic-review`. Every report includes ERC output — a review without ERC is incomplete.
+Written by `/schematic-review`. Every report includes ERC output — a review without ERC is incomplete.
 
 ## Report template
 

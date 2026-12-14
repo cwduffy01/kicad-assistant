@@ -44,12 +44,12 @@ The schematic phase is IC-before-passives, and **the user draws the schematic** 
 
 | Phase | Skill |
 |-------|-------|
-| 1. Architecture, rails, blocks | `@design-consultant` |
-| 2. IC intake (LCSC + fetch-part) | `@component-select` mode A |
-| 3. Per-IC datasheet research | `@datasheet-research` |
-| 4. User draws in KiCad | `@schematic-draw` for briefs |
-| 5. Review (context + ERC + values) | `@schematic-review` |
-| 6. Passive LCSC finalize | `@component-select` mode B |
+| 1. Architecture, rails, blocks | `/design-consultant` |
+| 2. IC intake (LCSC + fetch-part) | `/component-select` mode A |
+| 3. Per-IC datasheet research | `/datasheet-research` |
+| 4. User draws in KiCad | `/schematic-draw` for briefs |
+| 5. Review (context + ERC + values) | `/schematic-review` |
+| 6. Passive LCSC finalize | `/component-select` mode B |
 
 Full detail: [docs/workflow.md](../../../docs/workflow.md); authoritative plan: [docs/workflow-plan.md](../../../docs/workflow-plan.md).
 
@@ -72,13 +72,13 @@ Runs `easyeda2kicad` from the repo venv and auto-repairs the symbol library via 
 
 1. Read project `design.yaml` when planning multi-step work — not before every atomic step
 2. For schematic understanding, run `dump-design-context` and read `<project>/design-context/system-map.md` + `open-questions.md`
-3. Execute atomic operations via `@kicad-step` and [steps.yaml](../../../steps.yaml)
+3. Execute atomic operations via `/kicad-step` and [steps.yaml](../../../steps.yaml)
 4. Do not run ERC/DRC ad hoc unless asked; a formal review always includes ERC
 5. Prefer existing library symbols; use `fetch-part` for missing LCSC parts
 6. Datasheet PDFs in `<projectDir>/datasheets/`, extracted output in `datasheets/extracted/<stem>/`
 
 ## MCP servers
 
-Configured in `.cursor/mcp.json`: single `konnect` server, **read-only in the schematic phase** (see `@konnect`). Use `@kicad-step` for cataloged scripts.
+Configured in `.mcp.json`: single `konnect` server, **read-only in the schematic phase** (see `/konnect`). Use `/kicad-step` for cataloged scripts.
 
 See [docs/setup.md](../../../docs/setup.md) and [docs/usage.md](../../../docs/usage.md).

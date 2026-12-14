@@ -7,7 +7,7 @@
         "run",
         "--no-project",
         "python",
-        "${workspaceFolder}/scripts/run_konnect.py"
+        "scripts/run_konnect.py"
       ]
     }
   }

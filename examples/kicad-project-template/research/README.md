@@ -1,6 +1,6 @@
 # Research
 
-One directory per selected IC: `research/<MPN>/`. Written by `@datasheet-research` after the IC is locked in `bom-targets.yaml`.
+One directory per selected IC: `research/<MPN>/`. Written by `/datasheet-research` after the IC is locked in `bom-targets.yaml`.
 
 ```powershell
 Copy-Item -Recurse research/_template research/BQ25619LRTWR

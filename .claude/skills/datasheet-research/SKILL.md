@@ -5,7 +5,7 @@ description: Deep per-IC research from extracted datasheets — features, pin-by
 
 # Schematic Research Assistant
 
-One selected IC at a time. Produce `research/<MPN>/` that the user draws from and `@schematic-review` diffs against.
+One selected IC at a time. Produce `research/<MPN>/` that the user draws from and `/schematic-review` diffs against.
 
 ## Prerequisite: extract the PDF
 
@@ -73,10 +73,10 @@ A 36-channel driver gets groups, not 36 narratives. Deep dives on request.
 
 ## Will not
 
-- Assign LCSC or run `fetch-part` → `@component-select`
-- Lock passive BOM entries → `@component-select` passive mode, after review
-- Edit schematics or advise placement coordinates → `@schematic-draw` writes the drawing brief
-- Run ERC → `@schematic-review`
+- Assign LCSC or run `fetch-part` → `/component-select`
+- Lock passive BOM entries → `/component-select` passive mode, after review
+- Edit schematics or advise placement coordinates → `/schematic-draw` writes the drawing brief
+- Run ERC → `/schematic-review`
 
 ## Session summary format
 
@@ -94,5 +94,5 @@ A 36-channel driver gets groups, not 36 narratives. Deep dives on request.
 **Open questions raised**
 - <question> → design-log/open-questions.md
 
-**Next:** `@schematic-draw` for block <id>
+**Next:** `/schematic-draw` for block <id>
 ```

@@ -21,13 +21,13 @@ List steps: `uv run python scripts/run_step.py --list`
 
 | Id | When | Role |
 |----|------|------|
-| `extract-datasheet` | PDF → `<project>/datasheets/extracted/<stem>/` — requires `--pdf` | `@datasheet-research` |
-| `fetch-part` | Import LCSC part — requires `--lcsc-id` | `@component-select` |
-| `fix-symbol-lib` | After `fetch-part` | `@component-select` |
-| `dump-design-context` | Export as-built schematic context to `<project>/design-context/` | `@schematic-review` |
-| `verify-erc` | Schematic ERC — required in a formal review | `@schematic-review`, `@design-verify` |
-| `verify-drc` | PCB DRC (board must be saved first) — optional in schematic phase | `@design-verify` |
-| `verify-all` | User explicitly wants both | `@design-verify` |
+| `extract-datasheet` | PDF → `<project>/datasheets/extracted/<stem>/` — requires `--pdf` | `/datasheet-research` |
+| `fetch-part` | Import LCSC part — requires `--lcsc-id` | `/component-select` |
+| `fix-symbol-lib` | After `fetch-part` | `/component-select` |
+| `dump-design-context` | Export as-built schematic context to `<project>/design-context/` | `/schematic-review` |
+| `verify-erc` | Schematic ERC — required in a formal review | `/schematic-review`, `/design-verify` |
+| `verify-drc` | PCB DRC (board must be saved first) — optional in schematic phase | `/design-verify` |
+| `verify-all` | User explicitly wants both | `/design-verify` |
 | `draw-board-outline` | Board outline / Edge.Cuts rectangle — PCB phase | — |
 | `test-ipc` | Confirm KiCad IPC + PCB editor connection — PCB phase | — |
 
@@ -35,7 +35,7 @@ Full catalog: [steps.yaml](../../../steps.yaml)
 
 ## Retired
 
-`run-block` is retired (`retiredSteps:` in steps.yaml). Agents no longer generate schematic content — the user draws. Use `@schematic-draw` for a drawing brief and `@schematic-review` to check the result.
+`run-block` is retired (`retiredSteps:` in steps.yaml). Agents no longer generate schematic content — the user draws. Use `/schematic-draw` for a drawing brief and `/schematic-review` to check the result.
 
 ## On failure
 

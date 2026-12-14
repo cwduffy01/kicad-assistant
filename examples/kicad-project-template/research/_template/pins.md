@@ -41,5 +41,5 @@ How rails and signals leave this chip and reach the next block — the hand-off 
 
 ## Do not
 
-- Assign LCSC numbers here (`@component-select`)
-- Recommend placement coordinates or wiring order (`@schematic-draw` gives the user a brief)
+- Assign LCSC numbers here (`/component-select`)
+- Recommend placement coordinates or wiring order (`/schematic-draw` gives the user a brief)
