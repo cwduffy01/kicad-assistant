@@ -1,6 +1,6 @@
 # Context snapshots
 
-Owner: `@schematic-review`. Proves each review ran against a **fresh** dump of the **saved** schematic.
+Owner: `/schematic-review`. Proves each review ran against a **fresh** dump of the **saved** schematic.
 
 Append a row every time `dump-design-context` runs. If the schematic mtime is newer than the dump, the review is stale — re-dump.
 

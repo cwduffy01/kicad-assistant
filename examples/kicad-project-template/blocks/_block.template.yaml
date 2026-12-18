@@ -32,4 +32,4 @@ openQuestions:
   - "Question to resolve before the user draws this block"
 
 drawnAt: null    # date the user finished drawing
-reviewedAt: null # date @schematic-review signed off
+reviewedAt: null # date /schematic-review signed off

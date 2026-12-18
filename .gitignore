@@ -47,3 +47,6 @@ projects/
 
 # Optional vendored tools (clone separately if needed)
 projects/kicad-jlcpcb-tools/
+
+# Per-user Claude Code settings
+.claude/settings.local.json

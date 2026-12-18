@@ -1,4 +1,4 @@
-# KiCad + Cursor setup
+# KiCad + Claude Code setup
 
 Works on Windows, macOS, and Linux. Where commands differ, both forms are shown — PowerShell first, then macOS/Linux shell.
 
@@ -39,7 +39,7 @@ Set `activeProject` and `projects` in `kicad-cursor.yaml`, plus `symbolLibrary.p
 
 ## 3. MCP server (Konnect)
 
-This repo ships `.cursor/mcp.json` with one server:
+This repo ships `.mcp.json` with one server:
 
 | Server | Purpose |
 |--------|---------|
@@ -51,9 +51,9 @@ This repo ships `.cursor/mcp.json` with one server:
 python scripts/install_konnect.py            # --version v0.11.0 --force to override
 ```
 
-Installs to `bin/konnect` (`bin/konnect.exe` on Windows), which `.cursor/mcp.json` launches through `scripts/run_konnect.py`. The launcher needs `uv` on your PATH and no Python packages, so it starts before `uv sync`.
+Installs to `bin/konnect` (`bin/konnect.exe` on Windows), which `.mcp.json` launches through `scripts/run_konnect.py`. The launcher needs `uv` on your PATH and no Python packages, so it starts before `uv sync`.
 
-Prebuilt binaries exist for Windows x86-64, macOS (Intel and Apple Silicon), and Linux x86-64. On other targets such as Linux arm64, build from source or install the KiCad plugin via **Plugin and Content Manager** → [latest release](https://github.com/mixelpixx/Konnect/releases) → `konnect-pcm-<version>-<os>.zip`, then point `.cursor/mcp.json` at that binary.
+Prebuilt binaries exist for Windows x86-64, macOS (Intel and Apple Silicon), and Linux x86-64. On other targets such as Linux arm64, build from source or install the KiCad plugin via **Plugin and Content Manager** → [latest release](https://github.com/mixelpixx/Konnect/releases) → `konnect-pcm-<version>-<os>.zip`, then point `.mcp.json` at that binary.
 
 **Requirements:**
 
@@ -61,11 +61,11 @@ Prebuilt binaries exist for Windows x86-64, macOS (Intel and Apple Silicon), and
 - PCB Editor open with target board for live PCB edits
 - Schematic tools work on `.kicad_sch` files without KiCad open
 
-**Cursor:** disable old `kicad-pcb` / `kicad-schematic` servers if still cached, then reload MCP. Only `konnect` should be enabled.
+**Claude Code:** disable old `kicad-pcb` / `kicad-schematic` servers if still cached, then run `/mcp` to reload. Only `konnect` should be enabled.
 
-Use `@konnect` skill for toolset loading rules. Use `@kicad-step` for cataloged low-token steps (outline, fetch-part, verify).
+Use `/konnect` skill for toolset loading rules. Use `/kicad-step` for cataloged low-token steps (outline, fetch-part, verify).
 
-## 4. JLCPCB parts database (for `@component-select`)
+## 4. JLCPCB parts database (for `/component-select`)
 
 Konnect's `get_jlcpcb_part` / `search_jlcpcb_parts` tools need a local parts database, which Konnect downloads and builds itself (requires v0.3.0 or later — the installer ships v0.11.0):
 
@@ -161,17 +161,17 @@ If `kicad-cli` is not on your PATH, use the full path from [Platform paths](#pla
 
 Invoke **one** explicitly per session — see [workflow.md](workflow.md) for the phase order:
 
-- `@design-consultant` — requirements, power tree, blocks, IC intent
-- `@component-select` — LCSC and library: IC mode, then passive mode after review
-- `@datasheet-research` — per-IC pins, strapping, required passives
-- `@schematic-draw` — drawing briefs for you (agents never edit `.kicad_sch`)
-- `@schematic-review` — context dump + ERC + value audit + intent diff
-- `@design-log` — decisions, open questions, session catch-up
-- `@kicad-project` — config, libraries, project layout
-- `@kicad-step` — run one cataloged script
-- `@konnect` — JLC lookup and read-only context via MCP
-- `@design-verify` — ad-hoc ERC/DRC (opt-in only)
-- `@pcb-layout` — deferred until the layout phase is defined
+- `/design-consultant` — requirements, power tree, blocks, IC intent
+- `/component-select` — LCSC and library: IC mode, then passive mode after review
+- `/datasheet-research` — per-IC pins, strapping, required passives
+- `/schematic-draw` — drawing briefs for you (agents never edit `.kicad_sch`)
+- `/schematic-review` — context dump + ERC + value audit + intent diff
+- `/design-log` — decisions, open questions, session catch-up
+- `/kicad-project` — config, libraries, project layout
+- `/kicad-step` — run one cataloged script
+- `/konnect` — JLC lookup and read-only context via MCP
+- `/design-verify` — ad-hoc ERC/DRC (opt-in only)
+- `/pcb-layout` — deferred until the layout phase is defined
 
 ## Troubleshooting
 
@@ -180,9 +180,9 @@ Invoke **one** explicitly per session — see [workflow.md](workflow.md) for the
 | No KiCad project configured | Create `kicad-cursor.yaml` from example |
 | MCP can't connect | KiCad not running or IPC disabled (PCB tools) |
 | Konnect not found | Run `python scripts/install_konnect.py` or install the PCM plugin |
-| MCP server fails to start | `uv` must be on your PATH — `.cursor/mcp.json` launches Konnect through it |
+| MCP server fails to start | `uv` must be on your PATH — `.mcp.json` launches Konnect through it |
 | `kicad-cli not found` | Add KiCad to your PATH or set `kicadCli` in `kicad-cursor.yaml` |
-| Old kicad-mcp still loading | Remove disabled servers in Cursor MCP settings, reload |
+| Old kicad-mcp still loading | Remove disabled servers from `.mcp.json` and `/mcp`, reload |
 | Symbols missing after fetchPart | Run `fix-symbol-lib`, restart KiCad |
 | Footprints not found | Check fp-lib-table name is `global`, path is `global.pretty` |
 | ERC or context dump looks stale | Save the schematic in KiCad (Ctrl+S) — both read the file on disk |

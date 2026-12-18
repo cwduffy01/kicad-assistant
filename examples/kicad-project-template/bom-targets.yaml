@@ -12,7 +12,7 @@ library: global
 path: ${GLOBAL}
 
 parts:
-  # --- ICs and electromechanical (IC intake, @component-select IC mode) ---
+  # --- ICs and electromechanical (IC intake, /component-select IC mode) ---
   - symbol: BQ25895RTWR
     mpn: BQ25895RTWR
     lcsc: C80200
@@ -50,7 +50,7 @@ parts:
     block: regulation
     status: value-only
 
-  # --- Passives after review sign-off (@component-select passive mode) ---
+  # --- Passives after review sign-off (/component-select passive mode) ---
   - symbol: C0402
     ref: C1
     value: 10uF

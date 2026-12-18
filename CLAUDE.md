@@ -1,13 +1,8 @@
----
-description: kicad-cursor operates on external KiCad projects via kicad-cursor.yaml — never assume boards live in this repo.
-alwaysApply: true
----
+# kicad-cursor — agent instructions
 
-# External KiCad project model
+## External KiCad project model
 
 This repository is a **toolkit**, not a board workspace.
-
-## Project paths
 
 - Read `kicad-cursor.yaml` (`activeProject` + `projects`, or legacy `projectDir`) or `KICAD_PROJECT` / `KICAD_PROJECT_DIR` for the active KiCad project directory.
 - Never create or edit `.kicad_pro`, `.kicad_sch`, or `.kicad_pcb` files inside this repo.
@@ -17,33 +12,33 @@ This repository is a **toolkit**, not a board workspace.
 
 ## The user draws schematics
 
-- Agents **never edit** `.kicad_sch` files — placement, wiring, labels, and values are the human's work in KiCad.
+- Agents **never edit** `.kicad_sch` files. Placement, wiring, labels, and values are the human's work in KiCad.
 - Konnect is **read-only for schematics**: design context and JLCPCB lookup only. Never call `add_schematic_component`, wiring, or placement tools.
-- Agents produce intent (`design.yaml`), research (`research/<mpn>/`), part identity (`bom-targets.yaml`), and reviews — not sheets.
+- Agents produce intent (`design.yaml`), research (`research/<mpn>/`), part identity (`bom-targets.yaml`), and reviews, not sheets.
 
 ## Selection order: ICs before passives
 
 - After design consultation, only **ICs and electromechanical parts** get LCSC numbers and `fetch-part` imports (`status: ic-locked`).
 - Passives carry a **value field only** while drawing (`status: value-only`). LCSC numbers for passives are assigned **after** schematic review signs off (`status: passive-locked`).
 
-## Roles — one per session
+## Roles: one skill per session
 
 Invoke one specialist skill at a time to avoid role bleed:
 
 | Phase | Skill |
 |-------|-------|
-| Architecture, rails, blocks | `@design-consultant` |
-| IC intake / passive finalize | `@component-select` |
-| Per-IC pin and passive research | `@datasheet-research` |
-| Human drawing a block | `@schematic-draw` |
-| Review of a saved schematic | `@schematic-review` |
-| Session continuity notes | `@design-log` |
+| Architecture, rails, blocks | `/design-consultant` |
+| IC intake / passive finalize | `/component-select` |
+| Per-IC pin and passive research | `/datasheet-research` |
+| Human drawing a block | `/schematic-draw` |
+| Review of a saved schematic | `/schematic-review` |
+| Session continuity notes | `/design-log` |
 
 See `docs/workflow-plan.md` for the authoritative roles, gates, and artifacts, and `docs/workflow.md` for the short version.
 
 ## Running scripts
 
-Same command in PowerShell, zsh, and bash — the toolkit runs on Windows, macOS, and Linux:
+Same command in PowerShell, zsh, and bash. The toolkit runs on Windows, macOS, and Linux:
 
 ```bash
 uv run python scripts/run_step.py <step-id> [--project <name>] [--project-dir <path>]
@@ -51,7 +46,7 @@ uv run python scripts/run_step.py <step-id> [--project <name>] [--project-dir <p
 
 Resolution order: `--project-dir` → `--project` → `KICAD_PROJECT_DIR` → `KICAD_PROJECT` → `activeProject` in `kicad-cursor.yaml` → legacy `projectDir`.
 
-Never hardcode absolute or platform-specific paths in committed files. Use `kicad-cursor.yaml`, env vars, or `pathlib` — `kicad-cli` is resolved via PATH then per-OS defaults in `scripts/kicad_cursor_config.py`.
+Never hardcode absolute or platform-specific paths in committed files. Use `kicad-cursor.yaml`, env vars, or `pathlib`. `kicad-cli` is resolved via PATH, then per-OS defaults in `scripts/kicad_cursor_config.py`.
 
 ## Symbol library
 
@@ -60,9 +55,9 @@ Never hardcode absolute or platform-specific paths in committed files. Use `kica
 
 ## Verification
 
-- Do not run ERC/DRC ad hoc unless the user asks or invokes `@design-verify`.
-- **Exception:** a formal schematic review (`@schematic-review`) always runs `verify-erc` — a review without ERC output is incomplete.
-- ERC and DRC read the **saved** files on disk — remind the user to Ctrl+S in KiCad first.
+- Do not run ERC/DRC ad hoc unless the user asks or invokes `/design-verify`.
+- **Exception:** a formal schematic review (`/schematic-review`) always runs `verify-erc`. A review without ERC output is incomplete.
+- ERC and DRC read the **saved** files on disk. Remind the user to Ctrl+S in KiCad first.
 
 ## Documentation
 

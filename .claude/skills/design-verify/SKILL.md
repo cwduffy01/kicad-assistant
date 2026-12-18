@@ -7,21 +7,21 @@ description: Ad-hoc KiCad ERC and DRC runs when the user explicitly asks to veri
 
 ## Critical rule
 
-**Do not run ERC or DRC after edits or any other step unless the user explicitly requests verification** (or invokes `@design-verify`).
+**Do not run ERC or DRC after edits or any other step unless the user explicitly requests verification** (or invokes `/design-verify`).
 
 Wrong: draw outline → run DRC automatically.
 Right: draw outline → remind user to Ctrl+S → stop.
 
-## This skill vs `@schematic-review`
+## This skill vs `/schematic-review`
 
-| | `@design-verify` | `@schematic-review` |
+| | `/design-verify` | `/schematic-review` |
 |---|---|---|
 | Trigger | User says "run ERC/DRC" | User wants a design review |
 | Scope | Raw check output only | Fresh context dump + **ERC** + value audit + intent diff |
 | ERC | Only if asked | **Always required** |
 | Output | Pass/fail + violations | Review report, `design-log/reviews/<date>.md` |
 
-If the user asks for a *review*, use `@schematic-review` — it runs ERC as part of its checklist. Use this skill only for a quick standalone check.
+If the user asks for a *review*, use `/schematic-review` — it runs ERC as part of its checklist. Use this skill only for a quick standalone check.
 
 ## Commands (via step runner)
 

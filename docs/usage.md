@@ -104,7 +104,7 @@ Keep datasheet PDFs in your project folder, not in the kicad-cursor repo. When y
       images/
 ```
 
-One `extracted/<pdf-stem>/` directory per source PDF. Agents read `index.md` and `tables/*.yaml` from that folder during `@datasheet-research` and `@component-select` — never the raw PDF.
+One `extracted/<pdf-stem>/` directory per source PDF. Agents read `index.md` and `tables/*.yaml` from that folder during `/datasheet-research` and `/component-select` — never the raw PDF.
 
 ```powershell
 uv run python scripts/run_step.py extract-datasheet --pdf datasheets/bq25895.pdf
@@ -115,7 +115,7 @@ See [examples/kicad-project-template/datasheets/README.md](../examples/kicad-pro
 
 Create the KiCad project in KiCad (`File → New Project`) inside that folder, or open an existing one.
 
-## 3. Open in KiCad and Cursor
+## 3. Open in KiCad and Claude Code
 
 1. **KiCad**: Open your project — you draw the schematic here. Save (Ctrl+S) before asking for a context dump, ERC, or review.
 2. **Cursor**: Open the `kicad-cursor` repo (this toolkit). The agent uses `kicad-cursor.yaml` to find your board.
@@ -125,29 +125,29 @@ You can also open a multi-root workspace with both folders if you prefer.
 ## 4. Agent workflow
 
 ```text
-@design-consultant   → design.yaml, constraints.md, architecture, IC intent
-@component-select A  → LCSC + fetch-part for ICs (bom-targets: ic-locked)
-@datasheet-research  → extract-datasheet → research/<MPN>/ (values, no LCSC)
+/design-consultant   → design.yaml, constraints.md, architecture, IC intent
+/component-select A  → LCSC + fetch-part for ICs (bom-targets: ic-locked)
+/datasheet-research  → extract-datasheet → research/<MPN>/ (values, no LCSC)
 YOU draw in KiCad    → all passives get value fields; agent never edits .kicad_sch
-@schematic-review    → dump-design-context + verify-erc + value audit + report
-@component-select B  → LCSC for passives (bom-targets: passive-locked)
+/schematic-review    → dump-design-context + verify-erc + value audit + report
+/component-select B  → LCSC for passives (bom-targets: passive-locked)
 ```
 
 Invoke **one** skill per session:
 
 | Skill | Purpose |
 |-------|---------|
-| `@design-consultant` | Requirements, power tree, blocks, IC intent |
-| `@component-select` | LCSC and library — IC mode, then passive mode after review |
-| `@datasheet-research` | Per-IC pins, strapping, required passives |
-| `@schematic-draw` | Drawing briefs for you; agent does not draw |
-| `@schematic-review` | Context dump + ERC + value audit + intent diff |
-| `@design-log` | Append decisions, or catch up on a board |
-| `@kicad-project` | Config, library paths, project conventions |
-| `@konnect` | JLC lookup and read-only context via MCP |
-| `@kicad-step` | Run a single cataloged script |
-| `@design-verify` | Ad-hoc ERC/DRC (only when you ask) |
-| `@pcb-layout` | Deferred — layout phase not defined yet |
+| `/design-consultant` | Requirements, power tree, blocks, IC intent |
+| `/component-select` | LCSC and library — IC mode, then passive mode after review |
+| `/datasheet-research` | Per-IC pins, strapping, required passives |
+| `/schematic-draw` | Drawing briefs for you; agent does not draw |
+| `/schematic-review` | Context dump + ERC + value audit + intent diff |
+| `/design-log` | Append decisions, or catch up on a board |
+| `/kicad-project` | Config, library paths, project conventions |
+| `/konnect` | JLC lookup and read-only context via MCP |
+| `/kicad-step` | Run a single cataloged script |
+| `/design-verify` | Ad-hoc ERC/DRC (only when you ask) |
+| `/pcb-layout` | Deferred — layout phase not defined yet |
 
 Details in [workflow.md](workflow.md).
 

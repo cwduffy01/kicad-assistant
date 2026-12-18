@@ -1,7 +1,7 @@
 [project]
 name = "kicad-cursor"
 version = "0.1.0"
-description = "Chat-driven KiCad design pipeline for Cursor agents"
+description = "Chat-driven KiCad design pipeline for Claude Code agents"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "AGPL-3.0-or-later"

@@ -1,6 +1,6 @@
 # IC selection
 
-Owner: `@component-select` **IC mode** (Mode A), after `@design-consultant` locks architecture.
+Owner: `/component-select` **IC mode** (Mode A), after `/design-consultant` locks architecture.
 
 Only ICs and electromechanical parts belong here. Passives go in `passive-bom.md` **after** schematic review.
 

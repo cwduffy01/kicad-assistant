@@ -1,6 +1,6 @@
 # Architecture
 
-Owner: `@design-consultant`. The narrative behind `design.yaml` — power tree, data paths, block interfaces.
+Owner: `/design-consultant`. The narrative behind `design.yaml` — power tree, data paths, block interfaces.
 
 ## Power tree
 

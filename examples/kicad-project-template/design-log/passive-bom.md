@@ -1,6 +1,6 @@
 # Passive BOM
 
-Owner: `@component-select` **passive mode** (Mode B). **Do not fill this before schematic review signs off.**
+Owner: `/component-select` **passive mode** (Mode B). **Do not fill this before schematic review signs off.**
 
 Entry gate (all must hold):
 
