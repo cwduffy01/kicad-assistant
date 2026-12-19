@@ -11,14 +11,14 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-import kicad_cursor_config as config
+import kicad_assistant_config as config
 
 
 class ProjectConfigTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tempDir = tempfile.TemporaryDirectory()
         self.repoRoot = Path(self.tempDir.name)
-        self.configPath = self.repoRoot / "kicad-cursor.yaml"
+        self.configPath = self.repoRoot / "kicad-assistant.yaml"
         self.projectDir = self.repoRoot / "board-a"
         self.otherProjectDir = self.repoRoot / "board-b"
         self.projectDir.mkdir()

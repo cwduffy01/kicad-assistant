@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CONFIG_FILENAMES = ("kicad-cursor.yaml", ".kicad-cursor.yaml")
+CONFIG_FILENAMES = ("kicad-assistant.yaml", ".kicad-assistant.yaml")
 
 
 def konnectBinary() -> Path:

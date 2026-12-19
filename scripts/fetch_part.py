@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from kicad_cursor_config import REPO_ROOT, resolveSymbolLibraryBase
+from kicad_assistant_config import REPO_ROOT, resolveSymbolLibraryBase
 
 FIX_SCRIPT = REPO_ROOT / "scripts" / "fix-symbol-lib.py"
 
@@ -40,7 +40,7 @@ def main() -> int:
     parser.add_argument(
         "--output",
         type=Path,
-        help="Output library base path (no extension; default from kicad-cursor.yaml)",
+        help="Output library base path (no extension; default from kicad-assistant.yaml)",
     )
     parser.add_argument("--symbol", action="store_true", help="Symbol only")
     parser.add_argument("--footprint", action="store_true", help="Footprint only")

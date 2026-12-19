@@ -16,7 +16,7 @@ Two modes with a **hard gate** between them. State which mode you are in before 
 
 ## Shared: library lookup
 
-Use the path from `kicad-cursor.yaml` (`symbolLibrary.path`):
+Use the path from `kicad-assistant.yaml` (`symbolLibrary.path`):
 
 ```bash
 rg 'BQ25895|C80200' <symbolLibrary.path>/global.kicad_sym

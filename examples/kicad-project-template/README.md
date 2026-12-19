@@ -9,24 +9,24 @@ Register this folder as a KiCad user template so **File → New Project** copies
 ### One-time setup
 
 1. Confirm KiCad's user template folder: **Preferences → Configure Paths** → `KICAD_USER_TEMPLATE_DIR`. On Windows, KiCad usually creates `~/Documents/KiCad/10.0/template/` on first run — use that if it already exists (no need for a separate folder).
-2. Copy this entire directory into that template folder and rename it to your template name (e.g. `kicad-cursor-board`). Keep the `meta/` folder — KiCad needs it for the template picker and does not copy it into new projects.
+2. Copy this entire directory into that template folder and rename it to your template name (e.g. `kicad-assistant-board`). Keep the `meta/` folder — KiCad needs it for the template picker and does not copy it into new projects.
 
    ```powershell
-   Copy-Item -Recurse examples/kicad-project-template "$env:USERPROFILE/Documents/KiCad/10.0/template/kicad-cursor-board"
+   Copy-Item -Recurse examples/kicad-project-template "$env:USERPROFILE/Documents/KiCad/10.0/template/kicad-assistant-board"
    ```
 
-3. In KiCad, create a blank project **in that template folder** with the **same base name** as the folder (e.g. `kicad-cursor-board.kicad_pro`). Preconfigure anything you want every board to inherit (sheet size, title block, board outline, design rules).
+3. In KiCad, create a blank project **in that template folder** with the **same base name** as the folder (e.g. `kicad-assistant-board.kicad_pro`). Preconfigure anything you want every board to inherit (sheet size, title block, board outline, design rules).
 4. Optional: add a 64×64 `meta/icon.png` for the template picker.
 
 ### Starting a new board
 
-1. **File → New Project** → **User Templates** → **kicad-cursor board** → choose location and project name.
-2. Add the folder as a project target: `uv run python scripts/manage_projects.py add my-board C:/path/to/folder` (see `kicad-cursor.yaml.example`).
+1. **File → New Project** → **User Templates** → **kicad-assistant board** → choose location and project name.
+2. Add the folder as a project target: `uv run python scripts/manage_projects.py add my-board C:/path/to/folder` (see `kicad-assistant.yaml.example`).
 3. Edit `design.yaml`, `constraints.md`, and `bom-targets.yaml` — the shipped examples are placeholders, not defaults to keep.
 4. Add datasheet PDFs under `datasheets/` and run `extract-datasheet` (see [datasheets/README.md](datasheets/README.md)).
 5. Start a session with `/design-consultant`.
 
-KiCad renames files that contain the template folder name to match the new project name (e.g. `kicad-cursor-board.kicad_pro` → `my-gadget.kicad_pro`). Other paths (`design.yaml`, `datasheets/`, etc.) keep their names. Dotfiles (e.g. `.gitkeep`) are not copied.
+KiCad renames files that contain the template folder name to match the new project name (e.g. `kicad-assistant-board.kicad_pro` → `my-gadget.kicad_pro`). Other paths (`design.yaml`, `datasheets/`, etc.) keep their names. Dotfiles (e.g. `.gitkeep`) are not copied.
 
 Remove `*-backups`, `.history`, and `.git` from the template folder before relying on it so those are not copied into new projects.
 
@@ -45,7 +45,7 @@ rsync -a --exclude meta examples/kicad-project-template/ ~/projects/my-board/
 Then:
 
 1. Create or open the KiCad project in that folder (`File → New Project`).
-2. Point `kicad-cursor.yaml` at the folder (see repo root `kicad-cursor.yaml.example`).
+2. Point `kicad-assistant.yaml` at the folder (see repo root `kicad-assistant.yaml.example`).
 3. Edit `design.yaml`, `constraints.md`, and `bom-targets.yaml` for your board — the examples are placeholders, not defaults to keep.
 4. Add datasheet PDFs under `datasheets/` and run `extract-datasheet` (see [datasheets/README.md](datasheets/README.md)).
 5. Start a session with `/design-consultant`.

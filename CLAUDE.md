@@ -1,10 +1,10 @@
-# kicad-cursor — agent instructions
+# kicad-assistant — agent instructions
 
 ## External KiCad project model
 
 This repository is a **toolkit**, not a board workspace.
 
-- Read `kicad-cursor.yaml` (`activeProject` + `projects`, or legacy `projectDir`) or `KICAD_PROJECT` / `KICAD_PROJECT_DIR` for the active KiCad project directory.
+- Read `kicad-assistant.yaml` (`activeProject` + `projects`, or legacy `projectDir`) or `KICAD_PROJECT` / `KICAD_PROJECT_DIR` for the active KiCad project directory.
 - Never create or edit `.kicad_pro`, `.kicad_sch`, or `.kicad_pcb` files inside this repo.
 - Board metadata (`design.yaml`, `constraints.md`, `bom-targets.yaml`, `datasheets/`, `research/`, `design-log/`) lives in the **user's project directory**, not here.
 - Datasheet PDFs go in `<projectDir>/datasheets/`. Extracted output goes in `<projectDir>/datasheets/extracted/<pdf-stem>/` (never in this repo).
@@ -44,13 +44,13 @@ Same command in PowerShell, zsh, and bash. The toolkit runs on Windows, macOS, a
 uv run python scripts/run_step.py <step-id> [--project <name>] [--project-dir <path>]
 ```
 
-Resolution order: `--project-dir` → `--project` → `KICAD_PROJECT_DIR` → `KICAD_PROJECT` → `activeProject` in `kicad-cursor.yaml` → legacy `projectDir`.
+Resolution order: `--project-dir` → `--project` → `KICAD_PROJECT_DIR` → `KICAD_PROJECT` → `activeProject` in `kicad-assistant.yaml` → legacy `projectDir`.
 
-Never hardcode absolute or platform-specific paths in committed files. Use `kicad-cursor.yaml`, env vars, or `pathlib`. `kicad-cli` is resolved via PATH, then per-OS defaults in `scripts/kicad_cursor_config.py`.
+Never hardcode absolute or platform-specific paths in committed files. Use `kicad-assistant.yaml`, env vars, or `pathlib`. `kicad-cli` is resolved via PATH, then per-OS defaults in `scripts/kicad_assistant_config.py`.
 
 ## Symbol library
 
-- Import parts with `fetch-part` into the library configured in `kicad-cursor.yaml` (`symbolLibrary.path`).
+- Import parts with `fetch-part` into the library configured in `kicad-assistant.yaml` (`symbolLibrary.path`).
 - Do not hardcode personal library paths in committed files.
 
 ## Verification

@@ -1,11 +1,11 @@
 #!/usr/bin/env sh
-# Add kicad-cursor scripts/bin to PATH via your shell profile.
+# Add kicad-assistant scripts/bin to PATH via your shell profile.
 # Usage: ./scripts/install-path-commands.sh [--uninstall]
 set -e
 
 repoRoot=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 binDir="$repoRoot/scripts/bin"
-marker="# kicad-cursor scripts/bin"
+marker="# kicad-assistant scripts/bin"
 
 if [ ! -d "$binDir" ]; then
     echo "Bin directory not found: $binDir" >&2

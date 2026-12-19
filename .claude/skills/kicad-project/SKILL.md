@@ -7,13 +7,13 @@ description: KiCad project conventions — external project config, global libra
 
 ## Repository model
 
-- **kicad-cursor** is a toolkit repo — it does not contain board designs.
-- Your KiCad project lives elsewhere; set named targets in `kicad-cursor.yaml` (`projects` + `activeProject`).
+- **kicad-assistant** is a toolkit repo — it does not contain board designs.
+- Your KiCad project lives elsewhere; set named targets in `kicad-assistant.yaml` (`projects` + `activeProject`).
 - Copy `examples/kicad-project-template/` into your project folder for starter metadata.
 
 ## Configuration
 
-Read `kicad-cursor.yaml` for:
+Read `kicad-assistant.yaml` for:
 
 | Key | Purpose |
 |-----|---------|
@@ -70,7 +70,7 @@ Runs `easyeda2kicad` from the repo venv and auto-repairs the symbol library via 
 - CLI: found on PATH, then the platform default; override with `kicadCli` in config or `KICAD_CLI`
 - Config dir: `%APPDATA%/kicad/10.0/` (Windows), `~/Library/Preferences/kicad/10.0/` (macOS), `~/.config/kicad/10.0/` (Linux)
 - IPC API only needed for PCB-phase tools
-- Paths in `kicad-cursor.yaml` accept forward slashes and `~` on every platform
+- Paths in `kicad-assistant.yaml` accept forward slashes and `~` on every platform
 
 ## Agent rules
 

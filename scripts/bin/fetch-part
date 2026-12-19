@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Invoke fetch_part.py from the kicad-cursor repo (LCSC -> global KiCad library).
+# Invoke fetch_part.py from the kicad-assistant repo (LCSC -> global KiCad library).
 set -e
 repoRoot=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 cd "$repoRoot"

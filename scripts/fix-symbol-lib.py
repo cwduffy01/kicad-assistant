@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from kicad_cursor_config import resolveSymbolLibraryBase
+from kicad_assistant_config import resolveSymbolLibraryBase
 
 ORPHAN_PATTERN = re.compile(
     r"\n\)\n(\s*\(symbol )",
@@ -33,7 +33,7 @@ def main() -> int:
         "symbolFile",
         nargs="?",
         type=Path,
-        help="Path to symbol library .kicad_sym (default from kicad-cursor.yaml)",
+        help="Path to symbol library .kicad_sym (default from kicad-assistant.yaml)",
     )
     parser.add_argument(
         "--check",

@@ -1,4 +1,4 @@
-# Add kicad-cursor scripts\bin to the user PATH for fetch-part and other shims.
+# Add kicad-assistant scripts\bin to the user PATH for fetch-part and other shims.
 param(
     [switch]$Uninstall
 )

@@ -1,5 +1,5 @@
-# Copy to kicad-cursor.yaml and edit paths for your machine.
-# kicad-cursor.yaml is gitignored — it is local config, not part of the repo.
+# Copy to kicad-assistant.yaml and edit paths for your machine.
+# kicad-assistant.yaml is gitignored — it is local config, not part of the repo.
 #
 # Forward slashes work on all platforms, and ~ is expanded.
 #   Windows: C:/path/to/my-board

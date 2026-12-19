@@ -16,7 +16,7 @@ datasheets/
       images/                    # figures, pinouts
 ```
 
-**Do not** put extracted output in the kicad-cursor repo. It belongs under your KiCad project folder:
+**Do not** put extracted output in the kicad-assistant repo. It belongs under your KiCad project folder:
 
 `<projectDir>/datasheets/extracted/<pdf-stem>/`
 
