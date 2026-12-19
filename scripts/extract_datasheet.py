@@ -510,11 +510,27 @@ def outputDirFor(pdfPath: Path, projectDir: Path | None) -> Path:
     return pdfPath.parent / "extracted" / pdfPath.stem
 
 
+def isExtractionCurrent(pdfPath: Path, outDir: Path) -> bool:
+    manifestPath = outDir / "manifest.yaml"
+    if not manifestPath.is_file():
+        return False
+    try:
+        manifest = yaml.safe_load(manifestPath.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError:
+        return False
+    return manifest.get("sha256") == sha256File(pdfPath)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     addProjectArgs(parser)
     parser.add_argument("--pdf", help="Path to PDF (relative to project or absolute)")
     parser.add_argument("--all", action="store_true", help="Extract every PDF in project datasheets/")
+    parser.add_argument(
+        "--pending",
+        action="store_true",
+        help="With --all: skip PDFs whose extraction is already current (same sha256)",
+    )
     parser.add_argument("--dpi", type=int, default=200, help="Image render DPI")
     parser.add_argument("--out", type=Path, help="Override output directory")
     args = parser.parse_args()
@@ -524,6 +540,14 @@ def main() -> int:
             projectDir = resolveProjectDir(args.project_dir, args.project)
             dsDir = projectDatasheetsDir(projectDir)
             targets = sorted(p for p in dsDir.glob("*.pdf") if p.is_file())
+            if args.pending:
+                current = [p for p in targets if isExtractionCurrent(p, outputDirFor(p, projectDir))]
+                for pdfPath in current:
+                    print(f"current: {pdfPath.name}")
+                targets = [p for p in targets if p not in current]
+                if not targets:
+                    print("nothing to extract — every PDF in datasheets/ is already extracted")
+                    return 0
         else:
             if not args.pdf:
                 raise ValueError("Provide --pdf or use --all")

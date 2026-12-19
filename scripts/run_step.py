@@ -45,6 +45,11 @@ def main() -> int:
     addProjectArgs(parser)
     parser.add_argument("--lcsc-id", help="LCSC id for fetch-part step")
     parser.add_argument("--pdf", help="PDF path for extract-datasheet step")
+    parser.add_argument("--board", help="Board id from design.yaml (multi-board projects)")
+    parser.add_argument("--phase", help="worklist: ic | datasheet | research | done | all")
+    parser.add_argument("--format", help="worklist: table | yaml")
+    parser.add_argument("--config", help="kikit-panelize: KiKit preset (:name) or JSON config path")
+    parser.add_argument("--panel-layout", help="kikit-panelize: layout, e.g. 'rows: 2; cols: 2'")
     parser.add_argument("--list", action="store_true", help="List available steps")
     args = parser.parse_args()
 
@@ -62,17 +67,21 @@ def main() -> int:
     step = data["steps"][stepId]
 
     extraArgs: dict[str, str] = {}
+    optionalFlags: list[str] = []
     if "args" in step:
-        argValues = {
-            "lcsc_id": args.lcsc_id,
-            "pdf": args.pdf,
-        }
+        argValues = vars(args)
         for argName, rule in step["args"].items():
             value = argValues.get(argName)
+            flag = f"--{argName.replace('_', '-')}"
             if rule == "required" and not value:
-                print(f"Step {stepId} requires --{argName.replace('_', '-')}", file=sys.stderr)
+                print(f"Step {stepId} requires {flag}", file=sys.stderr)
                 return 2
-            if value:
+            if not value:
+                continue
+            if rule == "optional":
+                # Optional args are appended as flags, so the step command needs no placeholder.
+                optionalFlags += [flag, str(value)]
+            else:
                 extraArgs[argName] = value
 
     projectDir: Path | None = None
@@ -83,12 +92,13 @@ def main() -> int:
             print(f"ERROR: {error}", file=sys.stderr)
             return 2
 
-    cmd = buildCommand(step, projectDir or Path(), extraArgs)
+    cmd = buildCommand(step, projectDir or Path(), extraArgs) + optionalFlags
     print(f"step: {stepId}")
     if projectDir is not None:
         print(f"project: {projectDir}")
     if step.get("requires"):
         print(f"requires: {', '.join(step['requires'])}")
+    sys.stdout.flush()
 
     result = subprocess.run(cmd, cwd=REPO_ROOT)
     if result.returncode != 0:

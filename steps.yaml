@@ -6,13 +6,15 @@
 
 steps:
   draw-board-outline:
-    description: Draw Edge.Cuts rectangle from design.yaml boardSizeMm
+    description: Draw Edge.Cuts rectangle(s) from design.yaml boardSizeMm (side by side per board in a kikit layout)
     command: uv run python scripts/draw_board_outline.py --project-dir {project_dir}
     requires:
       - kicad-running
       - ipc-enabled
       - pcb-editor-open
     saves: remind-user-ctrl-s
+    args:
+      board: optional
 
   test-ipc:
     description: Confirm IPC connection and active PCB document
@@ -23,19 +25,25 @@ steps:
       - pcb-editor-open
 
   verify-erc:
-    description: Run schematic ERC via kicad-cli (disk file, not live IPC)
+    description: Run schematic ERC via kicad-cli (disk file, not live IPC); every board in a projects layout
     command: uv run python scripts/test_kicad_cli.py --erc-only --project-dir {project_dir}
     requires: []
+    args:
+      board: optional
 
   verify-drc:
     description: Run PCB DRC via kicad-cli (disk file — save PCB in KiCad first)
     command: uv run python scripts/test_kicad_cli.py --drc-only --project-dir {project_dir}
     requires: []
+    args:
+      board: optional
 
   verify-all:
     description: Run ERC and DRC (only when user asks to verify)
     command: uv run python scripts/test_kicad_cli.py --project-dir {project_dir}
     requires: []
+    args:
+      board: optional
 
   fix-symbol-lib:
     description: Repair easyeda2kicad malformed symbol library file
@@ -56,10 +64,46 @@ steps:
     args:
       pdf: required
 
+  extract-pending:
+    description: Extract every PDF in <project>/datasheets/ that has no current extraction
+    command: uv run python scripts/extract_datasheet.py --project-dir {project_dir} --all --pending
+    requires: []
+
   dump-design-context:
-    description: Export as-built schematic context (netlist, hierarchy, open questions)
+    description: Export as-built schematic context (netlist, hierarchy, per-board tags, interconnect pin check)
     command: uv run python scripts/dump_design_context.py --project-dir {project_dir}
     requires: []
+    args:
+      board: optional
+
+  worklist:
+    description: Pending IC / datasheet / research work for every part on every board
+    command: uv run python scripts/worklist.py --project-dir {project_dir}
+    requires: []
+    args:
+      board: optional
+      phase: optional
+      format: optional
+
+  kikit-separate:
+    description: "layout: kikit — split the multi-board PCB into <project>/kikit-out/<board>.kicad_pcb"
+    command: uv run python scripts/kikit_board.py separate --project-dir {project_dir}
+    requires:
+      - kikit-installed
+      - pcb-saved
+    args:
+      board: optional
+
+  kikit-panelize:
+    description: "layout: kikit — panelize one board to <project>/kikit-out/<board>-panel.kicad_pcb"
+    command: uv run python scripts/kikit_board.py panelize --project-dir {project_dir}
+    requires:
+      - kikit-installed
+      - pcb-saved
+    args:
+      board: required
+      config: optional
+      panel_layout: optional
 
 # Retired steps are not runnable — run_step.py only reads `steps:`.
 # Kept for provenance. See docs/workflow-plan.md §7 Phase 1.

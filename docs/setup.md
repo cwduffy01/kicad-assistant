@@ -161,9 +161,9 @@ If `kicad-cli` is not on your PATH, use the full path from [Platform paths](#pla
 
 Invoke **one** explicitly per session — see [workflow.md](workflow.md) for the phase order:
 
-- `/design-consultant` — requirements, power tree, blocks, IC intent
-- `/component-select` — LCSC and library: IC mode, then passive mode after review
-- `/datasheet-research` — per-IC pins, strapping, required passives
+- `/design-consultant` — requirements, boards, power tree, blocks, interconnects, IC intent
+- `/component-select` — LCSC and library for every board: IC mode, then passive mode after review
+- `/datasheet-research` — pins, strapping, required passives for every locked IC
 - `/schematic-draw` — drawing briefs for you (agents never edit `.kicad_sch`)
 - `/schematic-review` — context dump + ERC + value audit + intent diff
 - `/design-log` — decisions, open questions, session catch-up

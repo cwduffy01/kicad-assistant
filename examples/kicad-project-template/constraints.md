@@ -42,6 +42,30 @@ Board-specific rules. Agents read this file before advising, reviewing, or selec
 5. `/schematic-review` signs off
 6. `/component-select` passive mode: LCSC for passives → `status: passive-locked`
 
+## Multi-board projects
+
+Applies when `design.yaml` lists more than one board.
+
+- **Every board is in scope.** Selection, datasheet research, and review cover all boards unless the user names one.
+- Block ids are unique across the project; prefix them with the board id (`ui.leds`).
+- Every cable or board-to-board connection is a `design.yaml` `interconnects:` entry with a pin list. Connector refs and pin numbers on the schematic must match it.
+- Connectors are chosen as a mating set: header on each board plus the housing and crimps, or one cable assembly.
+- Size power pins for the worst case of every downstream board: current per pin against the connector rating, voltage drop over the cable, and protection on the board that owns the cable entry.
+- Connectors that must not be swapped (12 V vs 5 V on the same family) need different keying, pin counts, or families.
+
+### `layout: kikit` (one KiCad project, KiKit separates the boards)
+
+- One hierarchical sheet per board, named as `boards[].sheet` in `design.yaml`. Nothing but board sheets on the root sheet.
+- **Local labels only on board sheets — no global labels and no global power symbols.** Each board keeps its own nets, so DRC does not see two boards' supplies as one net. Use local labels for rails (`V5V`, `GND`) and add `PWR_FLAG` per board.
+- Bring each inter-board connector's pins out of its board sheet as hierarchical pins, and join the two ends on the root sheet. That wiring stands for the cable, and the review checks it against `interconnects:`.
+- All board outlines live side by side in the one `.kicad_pcb`. Each outline gets a `kikit:Board` annotation footprint with its arrow tip on the Edge.Cuts line; its reference (`B1`, `B2`, ...) is `boards[].kikitRef`.
+- Separate with `uv run python scripts/run_step.py kikit-separate` before ordering.
+
+### `layout: projects` (one KiCad project per board)
+
+- Each board is its own KiCad project at `boards[].projectDir`. Metadata (`design.yaml`, `bom-targets.yaml`, `research/`, `design-log/`) stays at the top level, shared by every board.
+- Net names on both ends of an interconnect must match `interconnects[].pins[].net` — the review compares them by name.
+
 ## Footprints
 
 - Footprint field format: `global:<footprint_name>`
@@ -49,7 +73,7 @@ Board-specific rules. Agents read this file before advising, reviewing, or selec
 
 ## Review gate
 
-A schematic review is complete only when all of these hold:
+A schematic review is complete only when all of these hold (for every board in scope):
 
 - [ ] Blocking `openQuestions` in `design.yaml` / `design-log/open-questions.md` resolved or explicitly deferred
 - [ ] All ICs on the sheet match `bom-targets.yaml` and `design-log/ic-selection.md`
@@ -57,6 +81,7 @@ A schematic review is complete only when all of these hold:
 - [ ] ERC run; errors fixed or waived with written rationale
 - [ ] Every passive ref has a value field
 - [ ] Critical passives match `research/*/passives-required.md`
+- [ ] Multi-board: every interconnect pin in `design-context/interconnects.md` is `ok`, or the warning is explained
 
 ERC is mandatory in a formal review. DRC is optional during the schematic phase.
 

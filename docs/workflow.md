@@ -21,6 +21,8 @@ The short guide. **You draw the schematic; the agent does everything around it.*
 
 `design-log/` gets appended at every phase. Run **one skill per session** — mixing roles is how the agent starts picking parts during a review.
 
+**Several boards?** List them all in `design.yaml` (`boards:` plus `interconnects:` for the cables). Phases 1–3 and 5–6 then cover every board in one session, driven by `uv run python scripts/run_step.py worklist`. Phase 4 goes one board at a time. See [multiboard.md](multiboard.md).
+
 ## Walking through it
 
 ### 1. Consultation
@@ -34,29 +36,29 @@ The agent asks for load currents, battery details, and interfaces, then writes t
 ### 2. IC intake
 
 ```text
-/component-select IC mode for the charger and regulator
+/component-select IC mode
 ```
 
-LCSC numbers, stock check, `fetch-part` into your symbol library, `bom-targets.yaml` at `status: ic-locked`. Passives are not touched here.
+The agent runs `worklist --phase ic` and locks every pending IC and connector on every board: LCSC numbers, stock check, `fetch-part` into your symbol library, `bom-targets.yaml` at `status: ic-locked` with the boards each part is on. Name a board or part to narrow it. Passives are not touched here.
 
 ### 3. Research
 
-Drop the datasheet PDF in `<projectDir>/datasheets/`, then:
+Drop the datasheet PDFs in `<projectDir>/datasheets/`, then:
 
 ```powershell
-uv run python scripts/run_step.py extract-datasheet --pdf datasheets/bq25619.pdf
+uv run python scripts/run_step.py extract-pending
 ```
 
 ```text
-/datasheet-research BQ25619
+/datasheet-research
 ```
 
-You get `research/BQ25619/pins.md` and `passives-required.md` — pin functions, what must not float, and every required passive with a value and a critical flag. The agent reads `datasheets/extracted/<stem>/tables/*.yaml`, not the raw PDF.
+The agent works through every locked IC that has no complete research pack, on every board (or just `/datasheet-research BQ25619`). For each you get `research/<MPN>/pins.md` and `passives-required.md` — pin functions, what must not float, and every required passive with a value and a critical flag. The agent reads `datasheets/extracted/<stem>/tables/*.yaml`, not the raw PDF.
 
 ### 4. Draw
 
 ```text
-/schematic-draw — drawing brief for the regulation block
+/schematic-draw — drawing brief for the regulation block on the main board
 ```
 
 Then draw it in KiCad. While drawing:
@@ -74,7 +76,7 @@ Then draw it in KiCad. While drawing:
 /schematic-review — full design
 ```
 
-The agent dumps fresh context, runs ERC, audits every passive value, diffs the sheet against your architecture and research, and writes a report with a gate verdict.
+The agent dumps fresh context, runs ERC, audits every passive value, diffs the sheet against your architecture and research, checks every cable pin against `design.yaml` `interconnects:` (multi-board), and writes a report with a gate verdict per board.
 
 ```powershell
 uv run python scripts/run_step.py dump-design-context
@@ -99,6 +101,7 @@ Only after review passes. One LCSC per value/package group, ratings per `constra
 - [ ] ERC run; errors fixed or waived with rationale
 - [ ] Every passive ref has a value field
 - [ ] Critical passives match `research/*/passives-required.md`
+- [ ] Multi-board: every interconnect pin checks out in `design-context/interconnects.md`
 
 ## Files in your project
 
@@ -116,7 +119,7 @@ Start from [examples/kicad-project-template](../examples/kicad-project-template/
 | Skill | Use |
 |-------|-----|
 | `/kicad-project` | Config, library paths, project conventions |
-| `/kicad-step` | Run one cataloged script ([steps.md](steps.md)) |
+| `/kicad-step` | Run one cataloged script ([steps.md](steps.md)), including `worklist`, `extract-pending`, `kikit-separate` |
 | `/konnect` | JLC lookup and read-only context via MCP |
 | `/design-verify` | Ad-hoc ERC/DRC outside a formal review |
 | `/design-log` | Append decisions, or catch up on an unfamiliar board |

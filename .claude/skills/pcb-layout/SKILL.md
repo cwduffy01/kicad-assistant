@@ -14,6 +14,20 @@ description: PCB layout guidance — placement order, routing priorities, pours.
 - Schematic updated and netlist imported (or board synced from schematic)
 - MCP server `konnect` connected; load PCB toolsets as needed (`/konnect`)
 
+## Multi-board projects
+
+- **`layout: kikit`:** every board outline sits side by side in one `.kicad_pcb`. `draw-board-outline` draws them all from `boards[].constraints.boardSizeMm`, or one with `--board <id>`. Place a `kikit:Board` annotation footprint on each outline with its arrow tip on the Edge.Cuts line, and record its reference as `boards[].kikitRef`. Draw guide lines between mating connectors to check alignment.
+- Before ordering, split the boards (KiKit reads the **saved** PCB):
+
+  ```bash
+  uv run python scripts/run_step.py kikit-separate            # every board → <project>/kikit-out/<board>.kicad_pcb
+  uv run python scripts/run_step.py kikit-panelize --board ui --config :<preset> --panel-layout "rows: 2; cols: 2"
+  ```
+
+  Both steps stop with an install hint when KiKit is missing. DRC the separated boards, not only the combined file.
+- **`layout: projects`:** each board is its own project. Lay out one board per session, and pass `--board <id>` to `draw-board-outline`, `verify-drc`, and `verify-all`.
+- Place interconnect connectors first on every board, at the positions the enclosure and cable lengths in `design.yaml` require.
+
 ## Placement order
 
 1. Board outline and mounting holes

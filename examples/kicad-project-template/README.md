@@ -54,17 +54,30 @@ Then:
 
 | Path | Owner | Purpose |
 |------|-------|---------|
-| `design.yaml` | `/design-consultant` | Intent: rails, blocks, constraints, open questions |
+| `design.yaml` | `/design-consultant` | Intent: layout, boards, blocks, interconnects, rails, constraints, open questions |
 | `constraints.md` | `/design-consultant` | Schematic/PCB rules, value-field policy, review gate |
-| `bom-targets.yaml` | `/component-select` | Symbol → LCSC registry with selection `status` |
+| `bom-targets.yaml` | `/component-select` | Symbol → LCSC registry with selection `status` and the boards each part is used on |
 | `datasheets/` | user + `extract-datasheet` | Source PDFs and extracted markdown/tables |
 | `research/<MPN>/` | `/datasheet-research` | Per-IC overview, pins, required passives |
 | `design-log/` | all roles | Decisions, open questions, IC and passive selections, reviews |
-| `design-context/` | `dump-design-context` | **Generated** as-built netlist context — do not hand-edit |
+| `design-context/` | `dump-design-context` | **Generated** as-built netlist context and interconnect pin check — do not hand-edit |
+| `kikit-out/` | `kikit-separate` / `kikit-panelize` | **Generated** per-board PCBs and panels (`layout: kikit` only) |
 | `blocks/<id>.yaml` | `/design-consultant` | Optional per-block intent: ICs, passives by role, nets |
 | `meta/` | user | KiCad template picker only (`info.html`, optional `icon.png`) — not copied to new projects |
 
 `research/_template/` and `design-log/` ship pre-filled with example rows so the shape is obvious. Replace or delete them once your board has real content.
+
+## Multi-board projects
+
+One metadata folder describes every board. In `design.yaml`, set `layout:` and list each board under `boards:` and each cable under `interconnects:`. The skills then select parts, pull datasheets, and research ICs for every board together.
+
+| `layout` | KiCad files | Notes |
+|----------|-------------|-------|
+| `single` | One project in this folder | Default; one board |
+| `kikit` | One project in this folder: one sheet per board, every outline in one `.kicad_pcb` | Split with [KiKit](https://github.com/yaqwsx/KiKit) (`kikit-separate`) |
+| `projects` | One project per board in subfolders (`boards[].projectDir`) | No KiKit needed |
+
+`research/` and `datasheets/` are shared: a part used on three boards is researched once. Details: [docs/multiboard.md](../../docs/multiboard.md).
 
 ## Roles and gates
 

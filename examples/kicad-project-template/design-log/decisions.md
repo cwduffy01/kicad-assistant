@@ -13,7 +13,7 @@ Newest first. Keep entries short — link to `research/` or `datasheets/extracte
 - **Decision:** what was chosen
 - **Rationale:** why, with a datasheet section or spec reference
 - **Alternatives rejected:** option — reason
-- **Affects:** blocks, rails, or refs
+- **Affects:** boards, blocks, rails, interconnects, or refs
 ```
 
 ---

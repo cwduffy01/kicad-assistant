@@ -1,6 +1,6 @@
 # <MPN> — overview
 
-- **Role in this design:** <block id> — one line
+- **Role in this design:** <board id> / <block id> — one line (list every board and block that uses this part)
 - **Package:** <package> (<pin count>)
 - **Datasheet:** `datasheets/<file>.pdf` → `datasheets/extracted/<stem>/`
 - **Locked in:** `design-log/ic-selection.md` YYYY-MM-DD
