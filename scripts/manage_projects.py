@@ -1,4 +1,4 @@
-"""List, add, and switch named KiCad project targets in kicad-cursor.yaml."""
+"""List, add, and switch named KiCad project targets in kicad-assistant.yaml."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from kicad_cursor_config import (
+from kicad_assistant_config import (
     activeProjectName,
     addProjectTarget,
     defaultConfigFilePath,
@@ -80,7 +80,7 @@ def main() -> int:
 
     subparsers.add_parser("list", help="List configured project targets")
     subparsers.add_parser("show", help="Show the active project directory")
-    useParser = subparsers.add_parser("use", help="Set activeProject in kicad-cursor.yaml")
+    useParser = subparsers.add_parser("use", help="Set activeProject in kicad-assistant.yaml")
     useParser.add_argument("name", help="Project target name")
     addParser = subparsers.add_parser("add", help="Add or update a project target")
     addParser.add_argument("name", help="Project target name")

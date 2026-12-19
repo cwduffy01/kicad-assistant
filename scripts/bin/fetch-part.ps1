@@ -1,4 +1,4 @@
-# Invoke fetch_part.py from the kicad-cursor repo (LCSC -> global KiCad library).
+# Invoke fetch_part.py from the kicad-assistant repo (LCSC -> global KiCad library).
 param(
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$RemainingArgs

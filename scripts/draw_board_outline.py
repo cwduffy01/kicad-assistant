@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from kicad_cursor_config import addProjectArgs, resolveProjectDir
+from kicad_assistant_config import addProjectArgs, resolveProjectDir
 from kipy import KiCad
 from kipy.board_types import BoardSegment
 from kipy.geometry import Vector2

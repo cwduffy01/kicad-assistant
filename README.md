@@ -1,4 +1,4 @@
-# kicad-cursor
+# kicad-assistant
 
 Chat-driven KiCad design utilities for Claude Code. This repo provides MCP integration, agent skills, and scripts that operate on **your existing KiCad project** — it does not contain board designs.
 
@@ -17,7 +17,7 @@ Runs on Windows, macOS, and Linux.
 ## Quick start
 
 1. Clone this repo and open it in Claude Code.
-2. Copy `kicad-cursor.yaml.example` → `kicad-cursor.yaml` and set paths (forward slashes and `~` work everywhere):
+2. Copy `kicad-assistant.yaml.example` → `kicad-assistant.yaml` and set paths (forward slashes and `~` work everywhere):
 
    ```yaml
    activeProject: my-board
@@ -52,7 +52,7 @@ See [docs/workflow.md](docs/workflow.md) for the guide, [docs/workflow-plan.md](
 ## Repository layout
 
 ```
-kicad-cursor/
+kicad-assistant/
   CLAUDE.md               # Agent rules (external project model)
   .mcp.json               # Konnect MCP server config
   .claude/
@@ -67,7 +67,7 @@ kicad-cursor/
     kicad-project-template/  # Copy into your KiCad project folder
   scripts/                # CLI utilities (fetch-part, verify, extract, etc.)
   steps.yaml              # Catalog of atomic agent operations
-  kicad-cursor.yaml.example
+  kicad-assistant.yaml.example
 ```
 
 ## Common commands
@@ -93,7 +93,7 @@ uv run python scripts/manage_projects.py list
 uv run python scripts/manage_projects.py use my-board
 ```
 
-Project resolution order: `--project-dir` → `--project` → `KICAD_PROJECT_DIR` → `KICAD_PROJECT` → `activeProject` in `kicad-cursor.yaml` → legacy `projectDir`.
+Project resolution order: `--project-dir` → `--project` → `KICAD_PROJECT_DIR` → `KICAD_PROJECT` → `activeProject` in `kicad-assistant.yaml` → legacy `projectDir`.
 
 ## License
 

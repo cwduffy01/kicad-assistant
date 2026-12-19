@@ -9,7 +9,7 @@ from pathlib import Path
 
 import yaml
 
-from kicad_cursor_config import REPO_ROOT, addProjectArgs, resolveProjectDir
+from kicad_assistant_config import REPO_ROOT, addProjectArgs, resolveProjectDir
 
 STEPS_FILE = REPO_ROOT / "steps.yaml"
 

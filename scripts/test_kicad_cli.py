@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from kicad_cursor_config import addProjectArgs, findProjectFiles, resolveKicadCli, resolveProjectDir
+from kicad_assistant_config import addProjectArgs, findProjectFiles, resolveKicadCli, resolveProjectDir
 
 
 def runCli(kicadCli: Path, args: list[str]) -> int:

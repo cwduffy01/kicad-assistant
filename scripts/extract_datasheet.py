@@ -25,7 +25,7 @@ import pymupdf
 import pymupdf4llm
 import yaml
 
-from kicad_cursor_config import addProjectArgs, projectDatasheetsDir, resolveProjectDir
+from kicad_assistant_config import addProjectArgs, projectDatasheetsDir, resolveProjectDir
 
 # Adobe Symbol / SymbolMT PUA codepoints seen in ST datasheets.
 SYMBOL_FONT_MAP = {
@@ -225,9 +225,9 @@ MAX_TABLE_SLUG_LEN = 80
 def globalImageStagingRoot() -> Path:
     """Path without spaces for pymupdf4llm image writes (md_path replaces spaces with _)."""
     if sys.platform == "win32":
-        root = Path(os.environ.get("ProgramData", "C:/ProgramData")) / "kicad-cursor" / "datasheet-extract"
+        root = Path(os.environ.get("ProgramData", "C:/ProgramData")) / "kicad-assistant" / "datasheet-extract"
     else:
-        root = Path("/tmp/kicad-cursor/datasheet-extract")
+        root = Path("/tmp/kicad-assistant/datasheet-extract")
     root.mkdir(parents=True, exist_ok=True)
     return root
 

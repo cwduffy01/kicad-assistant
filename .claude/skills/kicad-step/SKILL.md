@@ -13,7 +13,7 @@ Never grep kipy, read API docs, or run ERC/DRC unless the step id is `verify-erc
 uv run python scripts/run_step.py <step-id> [--project my-board] [--project-dir C:/path/to/my-board] [--lcsc-id C80200]
 ```
 
-Project path comes from `activeProject` in `kicad-cursor.yaml` unless `--project` or `--project-dir` is passed.
+Project path comes from `activeProject` in `kicad-assistant.yaml` unless `--project` or `--project-dir` is passed.
 
 List steps: `uv run python scripts/run_step.py --list`
 

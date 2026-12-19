@@ -44,7 +44,7 @@ After (low token):
 uv run python scripts/run_step.py draw-board-outline
 ```
 
-(Project path comes from `kicad-cursor.yaml`.)
+(Project path comes from `kicad-assistant.yaml`.)
 
 ## Adding a step
 

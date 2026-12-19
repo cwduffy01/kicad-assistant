@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Invoke the extract-datasheet step from the kicad-cursor repo.
+# Invoke the extract-datasheet step from the kicad-assistant repo.
 set -e
 repoRoot=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 cd "$repoRoot"

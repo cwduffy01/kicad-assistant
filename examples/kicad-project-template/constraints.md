@@ -64,4 +64,4 @@ ERC is mandatory in a formal review. DRC is optional during the schematic phase.
 
 - KiCad 10 config: `%APPDATA%/kicad/10.0/` (Windows), `~/Library/Preferences/kicad/10.0/` (macOS), `~/.config/kicad/10.0/` (Linux)
 - Set the `GLOBAL` KiCad env var to your shared symbol/footprint library root
-- CLI: `kicad-cli` from KiCad 10 — found on PATH, or set `kicadCli` in `kicad-cursor.yaml`
+- CLI: `kicad-cli` from KiCad 10 — found on PATH, or set `kicadCli` in `kicad-assistant.yaml`

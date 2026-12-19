@@ -1,6 +1,6 @@
 # Usage
 
-kicad-cursor is a **toolkit**, not a project workspace. Your KiCad schematic, PCB, and design metadata live in a separate directory on disk. All scripts and agent skills read that path from configuration.
+kicad-assistant is a **toolkit**, not a project workspace. Your KiCad schematic, PCB, and design metadata live in a separate directory on disk. All scripts and agent skills read that path from configuration.
 
 This page covers tooling and configuration. For the design workflow itself, read **[workflow.md](workflow.md)** (guide) or **[workflow-plan.md](workflow-plan.md)** (authoritative plan).
 
@@ -9,14 +9,14 @@ This page covers tooling and configuration. For the design workflow itself, read
 Copy the example config:
 
 ```powershell
-Copy-Item kicad-cursor.yaml.example kicad-cursor.yaml
+Copy-Item kicad-assistant.yaml.example kicad-assistant.yaml
 ```
 
 ```bash
-cp kicad-cursor.yaml.example kicad-cursor.yaml
+cp kicad-assistant.yaml.example kicad-assistant.yaml
 ```
 
-Edit `kicad-cursor.yaml` — forward slashes work on every platform:
+Edit `kicad-assistant.yaml` — forward slashes work on every platform:
 
 ```yaml
 activeProject: my-board
@@ -32,7 +32,7 @@ symbolLibrary:
 
 `~` is expanded, so the same config shape works on Windows, macOS, and Linux.
 
-`kicad-cursor.yaml` is gitignored — each developer keeps their own paths.
+`kicad-assistant.yaml` is gitignored — each developer keeps their own paths.
 
 ### Managing multiple boards
 
@@ -45,7 +45,7 @@ uv run python scripts/manage_projects.py add lab-board C:/path/to/lab-board
 uv run python scripts/manage_projects.py show
 ```
 
-The active target is stored as `activeProject` in `kicad-cursor.yaml`. Steps and scripts use it unless you override for one command.
+The active target is stored as `activeProject` in `kicad-assistant.yaml`. Steps and scripts use it unless you override for one command.
 
 ### Alternative: environment variables
 
@@ -90,7 +90,7 @@ Copy starter metadata from [examples/kicad-project-template](../examples/kicad-p
 
 ### Datasheets and extracted output
 
-Keep datasheet PDFs in your project folder, not in the kicad-cursor repo. When you run `extract-datasheet`, output is written next to the PDFs:
+Keep datasheet PDFs in your project folder, not in the kicad-assistant repo. When you run `extract-datasheet`, output is written next to the PDFs:
 
 ```text
 <projectDir>/datasheets/
@@ -118,7 +118,7 @@ Create the KiCad project in KiCad (`File → New Project`) inside that folder, o
 ## 3. Open in KiCad and Claude Code
 
 1. **KiCad**: Open your project — you draw the schematic here. Save (Ctrl+S) before asking for a context dump, ERC, or review.
-2. **Cursor**: Open the `kicad-cursor` repo (this toolkit). The agent uses `kicad-cursor.yaml` to find your board.
+2. **Claude Code**: Open the `kicad-assistant` repo (this toolkit). The agent uses `kicad-assistant.yaml` to find your board.
 
 You can also open a multi-root workspace with both folders if you prefer.
 
@@ -196,4 +196,4 @@ Open a new terminal after installing.
 - Board-specific datasheets, BOMs, or fabrication outputs
 - Personal library paths hardcoded in committed files
 
-Keep those in your KiCad project directory and reference them via `kicad-cursor.yaml`.
+Keep those in your KiCad project directory and reference them via `kicad-assistant.yaml`.

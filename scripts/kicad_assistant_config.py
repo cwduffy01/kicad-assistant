@@ -1,4 +1,4 @@
-"""Resolve kicad-cursor paths from config, env vars, and CLI flags."""
+"""Resolve kicad-assistant paths from config, env vars, and CLI flags."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from typing import Optional
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-CONFIG_FILENAMES = ("kicad-cursor.yaml", ".kicad-cursor.yaml")
+CONFIG_FILENAMES = ("kicad-assistant.yaml", ".kicad-assistant.yaml")
 KICAD_CLI_CANDIDATES_BY_PLATFORM = {
     "win32": (
         Path("C:/Program Files/KiCad/10.0/bin/kicad-cli.exe"),
@@ -149,7 +149,7 @@ def resolveProjectDir(
         directory = projects[active].resolve()
         if not directory.is_dir():
             raise FileNotFoundError(
-                f"activeProject '{active}' in kicad-cursor.yaml is not a directory: {directory}"
+                f"activeProject '{active}' in kicad-assistant.yaml is not a directory: {directory}"
             )
         return directory
 
@@ -157,12 +157,12 @@ def resolveProjectDir(
     if configPath:
         directory = Path(str(configPath)).expanduser().resolve()
         if not directory.is_dir():
-            raise FileNotFoundError(f"projectDir in kicad-cursor.yaml is not a directory: {directory}")
+            raise FileNotFoundError(f"projectDir in kicad-assistant.yaml is not a directory: {directory}")
         return directory
 
     hint = formatProjectChoices()
     message = (
-        "No KiCad project configured. Copy kicad-cursor.yaml.example to kicad-cursor.yaml "
+        "No KiCad project configured. Copy kicad-assistant.yaml.example to kicad-assistant.yaml "
         "and set projects + activeProject (or legacy projectDir), or pass --project / --project-dir, "
         "or set KICAD_PROJECT / KICAD_PROJECT_DIR."
     )
@@ -208,7 +208,7 @@ def addProjectArgs(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--project",
         "-p",
-        help="Named project target from kicad-cursor.yaml (overrides activeProject)",
+        help="Named project target from kicad-assistant.yaml (overrides activeProject)",
     )
 
 
@@ -228,7 +228,7 @@ def resolveSymbolLibraryBase(cliPath: Optional[Path] = None) -> Path:
         return Path(str(config["symbolLibraryPath"])).expanduser().resolve()
 
     raise ValueError(
-        "No symbol library configured. Set symbolLibrary.path in kicad-cursor.yaml "
+        "No symbol library configured. Set symbolLibrary.path in kicad-assistant.yaml "
         "or pass --symbol-library, or set KICAD_SYMBOL_LIBRARY."
     )
 
@@ -270,7 +270,7 @@ def resolveKicadCli(cliPath: Optional[Path] = None) -> Path:
 
     raise FileNotFoundError(
         "kicad-cli not found on PATH or in the default KiCad location for this platform. "
-        "Install KiCad 10 or set kicadCli in kicad-cursor.yaml."
+        "Install KiCad 10 or set kicadCli in kicad-assistant.yaml."
     )
 
 

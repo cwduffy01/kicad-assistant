@@ -1,5 +1,5 @@
 [project]
-name = "kicad-cursor"
+name = "kicad-assistant"
 version = "0.1.0"
 description = "Chat-driven KiCad design pipeline for Claude Code agents"
 readme = "README.md"
