@@ -6,9 +6,11 @@ Only ICs and electromechanical parts belong here. Passives go in `passive-bom.md
 
 ## Locked ICs
 
-| Block | Ref intent | MPN | LCSC | Symbol | Footprint class | Status |
-|-------|-----------|-----|------|--------|-----------------|--------|
-| charger | U1 | BQ25619LRTWR | C2913166 | `global:BQ25619LRTWR` | WQFN-24 | ic-locked |
+| Boards | Block | Ref intent | MPN | LCSC | Symbol | Footprint class | Status |
+|--------|-------|-----------|-----|------|--------|-----------------|--------|
+| main | charger | U1 | BQ25619LRTWR | C2913166 | `global:BQ25619LRTWR` | WQFN-24 | ic-locked |
+
+One row per MPN, even when several boards use it — list every board. Interconnect connectors are recorded as a mating set (header, housing, crimps or cable assembly) under the interconnect id.
 
 Mirror each row into `bom-targets.yaml` with `status: ic-locked`.
 

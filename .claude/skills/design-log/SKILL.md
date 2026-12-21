@@ -27,6 +27,14 @@ Location: `<projectDir>/design-log/`
 
 `design-context/` is **generated** by `dump-design-context` — never hand-edit it. Promote items from `design-context/open-questions.md` into `design-log/open-questions.md` when they need a human decision.
 
+## Multi-board projects
+
+One `design-log/` serves every board. Do not split it per board.
+
+- Tag entries that belong to one board with `[board-id]` in the heading (`### 2026-03-14 — [ui] LED driver switched to IS31FL3236A`). Untagged entries apply project-wide.
+- Interconnect decisions name the interconnect id (`ic-main-ui`) and both boards in **Affects**.
+- `open-questions.md` items carry the `[board-id]` tag so the worklist and reviews can be filtered by board.
+
 ## Append conventions
 
 - **Newest first** in `decisions.md`; never rewrite history, add a superseding entry that links the old one
@@ -54,11 +62,13 @@ Starting a session on an unfamiliar board — read in this order and stop when y
 
 1. `design-log/decisions.md` (newest 10 entries) — what is settled
 2. `design-log/open-questions.md` — what is not
-3. `design.yaml` + `design-log/architecture.md` — the shape of the design
+3. `design.yaml` + `design-log/architecture.md` — the shape of the design: layout, boards, interconnects
 4. `design-log/reviews/` (latest) — where the schematic stood
 5. `design-log/context-snapshots.md` — whether that review is still current
 
-Then state the phase the project is in and which skill should run next.
+6. `uv run python scripts/run_step.py worklist` — pending IC, datasheet, and research work on every board
+
+Then state the phase each board is in and which skill should run next. Boards can be in different phases; say so.
 
 ## Synthesis
 

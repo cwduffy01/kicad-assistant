@@ -7,6 +7,15 @@
 #
 # Rule: passives stay at value-only until review passes. Do not fill passive LCSC
 # numbers during IC intake or while the user is still drawing.
+#
+# Boards: one entry per distinct part, shared across boards. `boards:` lists every
+# board the part is used on (an id, or {board, qty} when a board uses several).
+# Single-board projects may omit it. Legacy `block:` still resolves to its board.
+#
+# Optional fields: `datasheet:` (PDF path under datasheets/ when its name does not
+# match the MPN), `research: false` (needs a datasheet but no research pack, e.g.
+# TVS diodes, connectors), `interconnect:` (the design.yaml interconnect id a
+# connector, housing, or crimp belongs to).
 
 library: global
 path: ${GLOBAL}
@@ -17,13 +26,16 @@ parts:
     mpn: BQ25895RTWR
     lcsc: C80200
     role: battery charger / power path
+    boards: [main]
     block: input
+    datasheet: datasheets/bq25895.pdf
     status: ic-locked
 
   - symbol: TPS63802DLAR
     mpn: TPS63802DLAR
     lcsc: C2845237
     role: buck-boost regulator
+    boards: [main]
     block: regulation
     status: ic-locked
 
@@ -31,15 +43,30 @@ parts:
     mpn: ESP32-S3-WROOM-1-N8R8
     lcsc: null
     role: MCU module
+    boards: [main]
     block: mcu
     status: ic-locked
     notes: Module sourced outside JLC — LCSC null is intentional
+
+  # Multi-board example — one connector part used on two boards, chosen as a mating
+  # set with its housing and crimps under one interconnect id:
+  #
+  # - symbol: B4B-PH-K-S
+  #   mpn: B4B-PH-K-S
+  #   lcsc: Cxxxxxx          # real C-number from JLC lookup
+  #   role: JST PH 4-pin header, main ↔ ui
+  #   boards: [main, {board: ui, qty: 1}]
+  #   interconnect: ic-main-ui
+  #   kind: connector
+  #   research: false
+  #   status: ic-locked
 
   # --- Passives after the schematic is drawn (value known, LCSC pending) ---
   - symbol: C0402
     ref: C12
     value: 100nF
     role: VIN decoupling
+    boards: [main]
     block: regulation
     status: value-only
 
@@ -47,6 +74,7 @@ parts:
     ref: R7
     value: 100k
     role: feedback divider top — critical
+    boards: [main]
     block: regulation
     status: value-only
 
@@ -56,8 +84,12 @@ parts:
     value: 10uF
     lcsc: Cxxxxxx         # real C-number, assigned at passive finalize
     role: VBUS bulk
+    boards: [main]
     block: input
     status: passive-locked
 
+# See what is still pending across every board:
+#   uv run python scripts/run_step.py worklist
+#
 # Import a missing library part:
 #   uv run python scripts/run_step.py fetch-part --lcsc-id <LCSC_ID>

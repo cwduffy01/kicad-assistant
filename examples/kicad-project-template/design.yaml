@@ -1,11 +1,21 @@
 # Design intent — owned by /design-consultant.
-# Describes what the board should be. The user draws the schematic from it.
+# Describes what the boards should be. The user draws the schematics from it.
+#
+# A project is one or more boards. A single-board project lists one board.
+# Multi-board projects list every board and the cables between them; every skill
+# then works across all of them. See docs/multiboard.md.
 
-name: example-board
+name: example-project
 description: Template metadata for chat-driven KiCad design
 kicadVersion: "10.0"
 
-# Power domains (volts)
+# single   one board, one KiCad project (default)
+# kikit    several boards in ONE KiCad project: one hierarchical sheet per board,
+#          all outlines in one .kicad_pcb, split with KiKit (kikit separate)
+# projects one KiCad project per board, in subfolders of this directory
+layout: single
+
+# Power domains (volts) shared by name across boards. Per-board subsets live in boards[].rails.
 rails:
   - name: VBUS
     voltage: 5.0
@@ -17,36 +27,79 @@ rails:
   - name: GND
     voltage: 0
 
-# Functional blocks the user will draw, one per hierarchical sheet where practical.
-# `ics` is MPN-level intent from design consultation; LCSC lives in bom-targets.yaml.
-blocks:
-  - id: input
-    description: USB-C input protection and power path
-    nets: [VBUS, GND]
-    ics: [BQ25895RTWR]
-  - id: regulation
-    description: Buck/boost or LDO stages to V3V3
-    nets: [VBUS, VBAT, V3V3, GND]
-    ics: [TPS63802DLAR]
-  - id: mcu
-    description: Main MCU module and decoupling
-    nets: [V3V3, GND]
-    ics: [ESP32-S3-WROOM-1-N8R8]
+boards:
+  - id: main
+    role: main            # main | satellite
+    qty: 1                # boards built per product
+    description: USB-C powered ESP32-S3 controller
+    # kikit only:    sheet: <hierarchical sheet name or file>   kikitRef: B1
+    # projects only: projectDir: boards/main
+    rails: [VBUS, VBAT, V3V3, GND]
+    constraints:
+      boardSizeMm: [80, 60]
+      layers: 2
 
-# Board-level constraints (detail lives in constraints.md)
+    # Functional blocks the user will draw, one per hierarchical sheet where practical.
+    # Block ids are unique across the whole project — prefix them with the board id
+    # once there is more than one board (e.g. ui.leds).
+    # `ics` is MPN-level intent; LCSC lives in bom-targets.yaml. An entry is an MPN or
+    # {mpn, research: false} for parts that need a datasheet but no research pack.
+    # `connectors` lists on-board connectors that are not part of an interconnect.
+    blocks:
+      - id: input
+        description: USB-C input protection and power path
+        nets: [VBUS, GND]
+        ics: [BQ25895RTWR]
+      - id: regulation
+        description: Buck/boost or LDO stages to V3V3
+        nets: [VBUS, VBAT, V3V3, GND]
+        ics: [TPS63802DLAR]
+      - id: mcu
+        description: Main MCU module and decoupling
+        nets: [V3V3, GND]
+        ics: [ESP32-S3-WROOM-1-N8R8]
+
+  # A second board, for a multi-board project (set layout: kikit or projects):
+  #
+  # - id: ui
+  #   role: satellite
+  #   qty: 4
+  #   sheet: ui                 # kikit
+  #   kikitRef: B2              # kikit
+  #   rails: [V5V, GND]
+  #   constraints: {boardSizeMm: [30, 20], layers: 2}
+  #   blocks:
+  #     - id: ui.leds
+  #       ics: [IS31FL3236A]
+
+# Cables and board-to-board connectors. Each end names its board and connector ref;
+# the mating parts are chosen as one set at IC intake. dump-design-context checks
+# every pin against the netlist, so keep pins in sync with the schematic.
+interconnects: []
+#  - id: ic-main-ui
+#    from: {board: main, connector: J3, mpn: B4B-PH-K-S}
+#    to:   {board: ui,   connector: J1, mpn: B4B-PH-K-S}
+#    family: JST PH 4-pin
+#    cable:
+#      lengthMm: 200
+#      parts: [PHR-4, SPH-002T-P0.5S]   # housing and crimps, or one cable assembly MPN
+#    pins:
+#      - {pin: 1, net: V5V, currentA: 0.5}
+#      - {pin: 2, net: GND}
+#      - {pin: 3, net: I2C_SDA}
+#      - {pin: 4, net: I2C_SCL, toPin: 4}   # toPin when the cable does not map pin-to-pin
+
+# Project-wide constraints (detail lives in constraints.md). Per-board size and
+# layer count go in boards[].constraints.
 constraints:
-  boardSizeMm: [80, 60]
-  layers: 2
   minTrackWidthMm: 0.15
   minClearanceMm: 0.15
   preferGlobalLib: true
   lcscPreferred: true
 
-# Hierarchical sheets (optional)
-sheets: []
-
 # Blocking questions. Mirror longer discussion in design-log/open-questions.md;
 # a question here that blocks topology must be resolved or deferred before review.
+# Prefix with [board-id] when a question belongs to one board.
 openQuestions:
-  - "Target load current on V3V3?"
-  - "Battery chemistry and cell count?"
+  - "[main] Target load current on V3V3?"
+  - "[main] Battery chemistry and cell count?"

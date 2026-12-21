@@ -11,13 +11,13 @@ Entry gate (all must hold):
 
 ## Value → LCSC mapping
 
-One row per distinct value/package combination, not per ref.
+One row per distinct value/package combination, not per ref, across every board. Prefix refs with the board id in a multi-board project; the rating must satisfy the highest rail any of those refs sits on.
 
 | Value | Package | Voltage / rating | LCSC | Refs | Notes |
 |-------|---------|------------------|------|------|-------|
-| 100nF | 0402 | 16 V X7R | Cxxxxxx | C1, C4, C7 | IC decoupling |
-| 10µF | 0805 | 25 V X5R | Cxxxxxx | C2 | VBUS bulk |
-| 4.7k | 0402 | 1% | Cxxxxxx | R1, R2 | I²C pull-ups |
+| 100nF | 0402 | 16 V X7R | Cxxxxxx | main: C1, C4, C7 | IC decoupling |
+| 10µF | 0805 | 25 V X5R | Cxxxxxx | main: C2 | VBUS bulk |
+| 4.7k | 0402 | 1% | Cxxxxxx | main: R1, R2 | I²C pull-ups |
 
 Mirror into `bom-targets.yaml` with `status: passive-locked`.
 

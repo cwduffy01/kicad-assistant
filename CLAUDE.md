@@ -10,6 +10,17 @@ This repository is a **toolkit**, not a board workspace.
 - Datasheet PDFs go in `<projectDir>/datasheets/`. Extracted output goes in `<projectDir>/datasheets/extracted/<pdf-stem>/` (never in this repo).
 - Use `examples/kicad-project-template/` only as a copy source for new boards.
 
+## Projects can have several boards
+
+A project's `design.yaml` may list several boards (`boards:`) joined by cables (`interconnects:`), laid out as `single`, `kikit` (one KiCad project, boards split with [KiKit](https://github.com/yaqwsx/KiKit)), or `projects` (one KiCad project per board). A legacy `design.yaml` with only top-level `blocks:` is one board.
+
+- **Scope is every board** unless the user names one. Component selection, datasheet extraction, and datasheet research cover every part on every board in one session. Never wait to be prompted board by board.
+- Start part and research work from `uv run python scripts/run_step.py worklist [--phase ic|datasheet|research]`, and finish when your phase shows nothing pending. If you must stop early, list the remaining rows.
+- One `bom-targets.yaml`, `research/`, `datasheets/`, and `design-log/` serve all boards. Parts are deduplicated by MPN, and `boards:` records where each part is used.
+- KiKit is optional. Never require it for selection or research; `kikit-*` steps exit with an install hint when it is missing.
+
+See `docs/multiboard.md`.
+
 ## The user draws schematics
 
 - Agents **never edit** `.kicad_sch` files. Placement, wiring, labels, and values are the human's work in KiCad.
@@ -27,9 +38,9 @@ Invoke one specialist skill at a time to avoid role bleed:
 
 | Phase | Skill |
 |-------|-------|
-| Architecture, rails, blocks | `/design-consultant` |
-| IC intake / passive finalize | `/component-select` |
-| Per-IC pin and passive research | `/datasheet-research` |
+| Architecture, boards, rails, blocks, interconnects | `/design-consultant` |
+| IC intake / passive finalize (every board) | `/component-select` |
+| Pin and passive research (every locked IC) | `/datasheet-research` |
 | Human drawing a block | `/schematic-draw` |
 | Review of a saved schematic | `/schematic-review` |
 | Session continuity notes | `/design-log` |
@@ -62,6 +73,7 @@ Never hardcode absolute or platform-specific paths in committed files. Use `kica
 ## Documentation
 
 - Workflow: `docs/workflow.md` (guide), `docs/workflow-plan.md` (authoritative plan)
+- Multi-board projects: `docs/multiboard.md`
 - Setup: `docs/setup.md`
 - Usage: `docs/usage.md`
 - Steps catalog: `docs/steps.md` and `steps.yaml`

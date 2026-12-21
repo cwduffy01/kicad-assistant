@@ -2,6 +2,8 @@
 
 One directory per selected IC: `research/<MPN>/`. Written by `/datasheet-research` after the IC is locked in `bom-targets.yaml`.
 
+Research is per part, not per board. In a multi-board project a part used on several boards gets one folder; `overview.md` lists every board and block it serves. `uv run python scripts/run_step.py worklist --phase research` lists what is still missing.
+
 ```powershell
 Copy-Item -Recurse research/_template research/BQ25619LRTWR
 ```

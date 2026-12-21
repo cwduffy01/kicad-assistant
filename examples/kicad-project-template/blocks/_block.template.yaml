@@ -1,10 +1,11 @@
 # Optional per-block spec. Copy to <your-project>/blocks/<block-id>.yaml.
-# Block id in the filename must match a design.yaml blocks[].id
+# Block id in the filename must match a design.yaml boards[].blocks[].id
 #
 # This is intent for the human to draw from — not a placement script.
 # Agents never place or wire schematic content.
 
 id: example-block
+board: main        # design.yaml boards[].id this block is drawn on
 description: One-line purpose
 status: specified  # specified | drawn | reviewed
 
@@ -27,6 +28,9 @@ passives:
   #   source: research/TPS63802DLAR/passives-required.md
 
 nets: []  # signal nets this block introduces or consumes
+
+# Interconnects (design.yaml interconnects[].id) whose connector sits in this block
+interconnects: []
 
 openQuestions:
   - "Question to resolve before the user draws this block"

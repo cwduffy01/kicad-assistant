@@ -35,6 +35,8 @@ uv run python scripts/run_step.py verify-all
 
 Both checks read the **saved** files on disk. Remind the user to save in KiCad first.
 
+Multi-board: in a `projects` layout these run once per board (`--board <id>` for one). In a `kikit` layout they check the one combined project; after `kikit-separate`, run DRC on the separated boards in `kikit-out/` too if the user asks.
+
 DRC is optional in the schematic phase — the board is expected to be incomplete.
 
 ## Symbol library (only after fetch-part)

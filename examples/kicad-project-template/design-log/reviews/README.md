@@ -11,7 +11,8 @@ Written by `/schematic-review`. Every report includes ERC output — a review wi
 
 - **Schematic:** <root .kicad_sch>, saved <mtime>
 - **Context dump:** design-context/manifest.yaml generatedAt <timestamp>
-- **Scope:** full design | block <id> | sheet <name>
+- **Scope:** all boards | board <id> | block <id> | sheet <name>
+- **Layout:** single | kikit | projects
 
 ## ERC
 
@@ -32,6 +33,18 @@ Written by `/schematic-review`. Every report includes ERC output — a review wi
 |-----|-------|-----------|---------|
 | R7 | TBD | yes — feedback divider | blocker |
 
+## Interconnects (multi-board)
+
+From `design-context/interconnects.md`.
+
+| Interconnect | Pin | Expected | From net | To net | Verdict |
+|--------------|-----|----------|----------|--------|---------|
+| ic-main-ui | J3.3 → J1.3 | I2C_SDA | `/I2C_SDA` | `/I2C_SDA` | ok |
+
+- Nets crossing boards outside an interconnect: …
+- KiKit only — global labels / power symbols on board sheets: …
+- Connector rating and cable drop vs `architecture.md`: …
+
 ## Connectivity
 
 - Power pins / GND: …
@@ -45,6 +58,7 @@ Written by `/schematic-review`. Every report includes ERC output — a review wi
 - [ ] ERC clean or waived with rationale
 - [ ] All passives have values
 - [ ] Critical passives match research
+- [ ] Interconnect pins ok on every board pair (multi-board)
 
 **Verdict:** pass → passive finalize | blocked (list blockers)
 ```

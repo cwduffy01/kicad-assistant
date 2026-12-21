@@ -38,9 +38,9 @@ Runs on Windows, macOS, and Linux.
 
 | # | Phase | Skill |
 |---|-------|-------|
-| 1 | Requirements, power tree, blocks, IC intent | `/design-consultant` |
-| 2 | IC intake — LCSC + `fetch-part` | `/component-select` (IC mode) |
-| 3 | Per-IC pins and required passives | `/datasheet-research` |
+| 1 | Requirements, boards, power tree, blocks, cables, IC intent | `/design-consultant` |
+| 2 | IC intake — LCSC + `fetch-part`, every board | `/component-select` (IC mode) |
+| 3 | Pins and required passives for every locked IC | `/datasheet-research` |
 | 4 | **You draw the schematic in KiCad** | `/schematic-draw` (briefs only) |
 | 5 | Review — context dump + ERC + value audit | `/schematic-review` |
 | 6 | Passive LCSC finalize | `/component-select` (passive mode) |
@@ -78,6 +78,9 @@ Identical in PowerShell, zsh, and bash:
 # Import an LCSC part into your symbol library
 uv run python scripts/run_step.py fetch-part --lcsc-id C80200
 
+# Pending IC / datasheet / research work across every board
+uv run python scripts/run_step.py worklist
+
 # Export schematic context for agent review
 uv run python scripts/run_step.py dump-design-context
 
@@ -92,6 +95,8 @@ uv run python scripts/run_step.py dump-design-context --project-dir ~/projects/m
 uv run python scripts/manage_projects.py list
 uv run python scripts/manage_projects.py use my-board
 ```
+
+Multi-board products (a main board plus satellites on cables, optionally split with [KiKit](https://github.com/yaqwsx/KiKit)) are one project whose `design.yaml` lists every board. The skills then select parts and research datasheets for all boards together. See [docs/multiboard.md](docs/multiboard.md).
 
 Project resolution order: `--project-dir` → `--project` → `KICAD_PROJECT_DIR` → `KICAD_PROJECT` → `activeProject` in `kicad-assistant.yaml` → legacy `projectDir`.
 
